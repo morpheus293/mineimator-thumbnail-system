@@ -1,0 +1,230 @@
+{
+  "project": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-19\\new-chat-4\\work\\native-claymore-a6v2ZP\\combined\\Scene.miproject",
+  "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-19\\new-chat-4\\work\\native-claymore-a6v2ZP\\combined\\combined.png",
+  "sha256": "284b983ebf20a6af5fc6f07cfc9ba7aa018bf967b451bc43799b186ae56145cf",
+  "bridgeCalls": 4,
+  "projectOpenMs": 150.01600000000002,
+  "nativeRenderMs": 4781.1611,
+  "terrainCaches": [],
+  "rendered": true,
+  "supersampling": 1,
+  "sourceHash": "0bc11ae3f4333f588cbbb0575eda55037432181ed8eb930bfd7f590eeccd7574",
+  "verification": {
+    "command": "applied",
+    "export": "exported",
+    "geometry": "whole-object",
+    "visual": "not-verified"
+  },
+  "projectHash": "db5c1f149f6c29ab88702d6d0b6c2b30e18d99e31de4be5c372f8678ece861e1",
+  "meshDependencies": {},
+  "operations": [
+    {
+      "id": "scene_claymore",
+      "op": "poseModel",
+      "calibration": {
+        "grip": [
+          -1,
+          -1,
+          -15
+        ],
+        "tip": [
+          -31,
+          -1,
+          15
+        ],
+        "guard": [
+          -8,
+          -1,
+          -6
+        ],
+        "front": [
+          0,
+          -1,
+          0
+        ],
+        "edge": [
+          1,
+          0,
+          1
+        ]
+      },
+      "center": [
+        0.61,
+        0.5
+      ],
+      "height": 0.74,
+      "inclination": 60,
+      "before": {
+        "center": [
+          0.778636329428127,
+          0.43404072935534754
+        ],
+        "height": 0.8762886615241519,
+        "bounds": [
+          2296.114867001857,
+          -8.863779038533266,
+          3683.812143006159,
+          1883.9197298536346
+        ],
+        "wholeObjectInFrame": false,
+        "inclination": 55.21762139571603,
+        "twist": -16.141071012197692,
+        "frontNormal": [
+          0.5000000000000002,
+          0.8660254037844386,
+          5.551115123125783e-17
+        ],
+        "edgeNormal": [
+          -0.7179675985244508,
+          0.414518786277521,
+          0.5591929034707469
+        ],
+        "frontFace": "front",
+        "edgeFace": "edge",
+        "frontExposure": 0.9480339256142039,
+        "edgeExposure": 0.2743722739008086,
+        "foreshortening": 0.9869389387398686,
+        "landmarks": {
+          "grip": [
+            2376.7735882426596,
+            1812.287634567494
+          ],
+          "tip": [
+            3589.8027337685867,
+            65.8215302874612
+          ],
+          "guard": [
+            2635.101025456128,
+            1319.3810868263117
+          ]
+        }
+      },
+      "measured": {
+        "center": [
+          0.6100000002673954,
+          0.4999999998432295
+        ],
+        "height": 0.7400000011956984,
+        "bounds": [
+          1844.1448349694224,
+          280.7999983700214,
+          2840.6551670841736,
+          1879.20000095273
+        ],
+        "wholeObjectInFrame": true,
+        "inclination": 59.999999999370665,
+        "twist": -8.592386851447154,
+        "frontNormal": [
+          0.5040385404804772,
+          0.8636811436182357,
+          0.00017851780624109082
+        ],
+        "edgeNormal": [
+          -0.7508518153432672,
+          0.438089937077166,
+          0.4942658782754935
+        ],
+        "frontFace": "front",
+        "edgeFace": "edge",
+        "frontExposure": 0.9887030038794847,
+        "edgeExposure": 0.14939289537240794,
+        "foreshortening": 0.99992593079091,
+        "landmarks": {
+          "grip": [
+            1914.8242761696358,
+            1818.8013800470794
+          ],
+          "tip": [
+            2768.954653224958,
+            339.4041707368266
+          ],
+          "guard": [
+            2089.0576709608617,
+            1404.5475502049253
+          ]
+        }
+      },
+      "acceptance": {
+        "ok": true,
+        "errors": []
+      }
+    }
+  ],
+  "preflightRequest": {
+    "subjects": [
+      {
+        "id": "scene_claymore",
+        "requireGeometry": true
+      }
+    ]
+  },
+  "preflight": {
+    "frame": 0,
+    "size": [
+      3840,
+      2160
+    ],
+    "camera": "RTHCGP8RE962O709",
+    "near": 1,
+    "far": 10000,
+    "terrain": [],
+    "subjects": [
+      {
+        "id": "scene_claymore",
+        "anchor": [
+          -3.3105712720293443,
+          -30.779706204797137,
+          192.04039938
+        ],
+        "occupancy": {
+          "status": "clear"
+        },
+        "samples": [
+          {
+            "at": [
+              -3.3105712720293443,
+              -30.779706204797137,
+              192.04039938
+            ],
+            "depth": 40.00000000000001,
+            "pixel": [
+              1719.0396835640622,
+              1254.5165787476983
+            ],
+            "clip": "inside",
+            "visibility": {
+              "status": "clear"
+            }
+          }
+        ],
+        "pixelBounds": {
+          "min": [
+            1844.1448349694224,
+            280.7999983700214
+          ],
+          "max": [
+            2840.6551670841736,
+            1879.20000095273
+          ]
+        },
+        "geometry": {
+          "coverage": "cuboid",
+          "pointCount": 296,
+          "nearPlaneClipped": false,
+          "wholeObjectInFrame": true
+        },
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "timings": {
+    "editingMs": 22.2506,
+    "preflightMs": 2.255200000000002,
+    "dependencyCopyMs": 9.46329999999999,
+    "serializationWriteMs": 1.1666999999999916,
+    "renderingMs": 4980.0346,
+    "commandTotalMs": 5017.6124
+  },
+  "engineKeptRunning": true
+}

@@ -1,0 +1,129 @@
+{
+  "project": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-19\\mine-imator-thumbnail-c-users-anonc-3\\work\\precision-2\\Scene.miproject",
+  "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-19\\mine-imator-thumbnail-c-users-anonc-3\\work\\precision-2\\Claymore.png",
+  "sha256": "0aef9144475752e9a97845abd89dafa5ff3707c1b41c8bc71ade941ecb15bd61",
+  "bridgeCalls": 4,
+  "projectOpenMs": 176.8875,
+  "nativeRenderMs": 3810.9581,
+  "terrainCaches": [],
+  "rendered": true,
+  "supersampling": 1,
+  "sourceHash": "a107d69dccdcf6fd7870b28b359deed54c82aa951edbc3b274cd640fa3fb0fb7",
+  "projectHash": "095bf5977433a367e7ef4b6c9a2f29ad2eb9ea5cd470acc726f034fa562e1ad3",
+  "meshDependencies": {},
+  "operations": [
+    {
+      "id": "scene_claymore",
+      "scale": [
+        0.529,
+        0.529,
+        0.529
+      ],
+      "op": "transform",
+      "rotation": [
+        0,
+        -6,
+        210
+      ],
+      "position": [
+        -4.332108263709884,
+        -32.53050203419623,
+        192.11650182807938
+      ]
+    }
+  ],
+  "preflightRequest": {
+    "subjects": [
+      {
+        "id": "scene_claymore"
+      }
+    ]
+  },
+  "preflight": {
+    "frame": 0,
+    "size": [
+      3840,
+      2160
+    ],
+    "camera": "RTHCGP8RE962O709",
+    "near": 1,
+    "far": 10000,
+    "terrain": [
+      {
+        "id": "t2",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "status": "native",
+        "allowed": false
+      }
+    ],
+    "subjects": [
+      {
+        "id": "scene_claymore",
+        "anchor": [
+          -4.332108263709884,
+          -32.53050203419623,
+          192.11650182807938
+        ],
+        "occupancy": {
+          "id": "t2",
+          "cell": [
+            91,
+            130,
+            225
+          ],
+          "block": "minecraft:air",
+          "status": "clear",
+          "provenance": "anvil",
+          "center": [
+            -8,
+            -40,
+            189.65476
+          ]
+        },
+        "samples": [
+          {
+            "at": [
+              -4.332108263709884,
+              -32.53050203419623,
+              192.11650182807938
+            ],
+            "depth": 42.01857545,
+            "pixel": [
+              1728,
+              1231.2
+            ],
+            "clip": "inside",
+            "visibility": {
+              "status": "clear"
+            }
+          }
+        ],
+        "pixelBounds": {
+          "min": [
+            1728,
+            1231.2
+          ],
+          "max": [
+            1728,
+            1231.2
+          ]
+        },
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "timings": {
+    "editingMs": 0.12339999999999662,
+    "preflightMs": 8.558099999999996,
+    "dependencyCopyMs": 8.537200000000013,
+    "serializationWriteMs": 1.1458999999999975,
+    "renderingMs": 4046.6238000000003,
+    "commandTotalMs": 4079.6913
+  },
+  "engineKeptRunning": true
+}

@@ -1,0 +1,52 @@
+✔ Claymore native position, inclination, twist, reverse and replacement (30628.22ms)
+✔ Claymore tip clips even with a visible anchor (16.0302ms)
+✔ historical Claymore receipts only sampled one point (1.4794ms)
+✔ serializes native repeat axes and shares a template independently of placement (41.416ms)
+✔ rejects invalid repeat, ambiguous placement and invalid native state (222.5759ms)
+✔ scenery builds deduplicate staging and preserve resource and cache on relocation (133.4948ms)
+✔ scenery filename includes source and renderer pack content and rejects unsupported files (25.2876ms)
+✔ selects the renderer version with newer archives present (7.8671ms)
+✔ discovers all native kinds and retains registry search (1143.8181ms)
+✔ resolves model variants and nested parts, block defaults, and exact items (504.4207ms)
+✔ rejects misspellings, ambiguous IDs and invalid states (0.629ms)
+✔ retrieves exact texture bytes and reports content-addressed cache provenance (493.2243ms)
+✔ builds native scene without a catalog, validates hierarchy and reuses the build cache (1129.5239ms)
+✔ supports mixed catalog and native texture builds and rejects crossed selectors (547.9411ms)
+✔ orientation rejects the right framing with wrong twist, front or edge (1.4544ms)
+✔ independent native 4K markers verify pivots, part offset and scale modes (8580.0279ms)
+﹣ registers separate authored variants and reproduces the verified cache fixture (0.6484ms) # SKIP
+﹣ build stages mesh dependencies and Phase 3 ignores the carrier for terrain (0.0695ms) # SKIP
+✔ terrain, camera and subject revisions require a nonempty preflight before writing (652.5965ms)
+✔ legacy spatial patch and camera placement alias enforce the same gate (256.2946ms)
+✔ render requires checks and rejects a nonzero frame before contacting the bridge (305.7957ms)
+✔ frame-zero render reruns a matching receipt and rejects an edited project with a stale receipt (309.9509ms)
+✔ imported cache tracks region bytes and a legacy or changed project opens with a fresh cache key (495.3648ms)
+✔ camera depth reconstructs a cropped screen anchor and yields the builder camera-space coordinates (108.5006ms)
+✔ plane intersection honors camera yaw, and camera-parallel span matching honors the vertical FOV and aspect (105.643ms)
+✔ single-image inversion requires exactly one constraint (98.8694ms)
+✔ parallel and backwards plane rays yield no scene placement (90.8112ms)
+✔ asymmetric world selection uses the X extent and the inverse preserves negative cells (111.0672ms)
+﹣ historical Anvil targets, support and finite visibility segments (0.1651ms) # SKIP
+﹣ edited procedural repeat intersects the earlier hero position (0.0554ms) # SKIP
+✔ generated terrain shares occupancy, contact elevation and clearance queries (96.6697ms)
+﹣ preflight detects terrain distortion and matches historical camera projections (0.1175ms) # SKIP
+✔ preflight differentiates an empty subject behind a wall and a partial-block unknown (223.5594ms)
+✔ preflight separates near/far clipping, edge clipping and allowed crop (104.5591ms)
+﹣ revision checks proposed placement before saving or rendering (0.0483ms) # SKIP
+﹣ project-only receipts preserve intended 2x sampling and all changed IDs (0.0637ms) # SKIP
+✔ layers a flat field in two cuboids and queries arbitrary coordinates at a shifted origin (3.6946ms)
+✔ rasterizes concave polygon and holes using cell centers and preserves gaps (0.9237ms)
+✔ subtraction exposes cave floors, keeps the roof and supports ceilings and fluid cells (3.697ms)
+✔ matches an independent voxel oracle after many overlapping fills, layered overwrites and cuts (38.0523ms)
+✔ ramps, jitter, weighted layers and spaced vegetation are deterministic (4.2483ms)
+✔ guards empty/outside placement, malformed geometry, impossible scatter and explicit placement conflicts (1.0194ms)
+✔ OP builder resolves a transformed custom-model ground anchor and reuses its build receipt (92.0622ms)
+✔ generated terrain coexists with staged scenery and validates every palette entry (70.0958ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 7
+ℹ todo 0
+ℹ duration_ms 47634.3087

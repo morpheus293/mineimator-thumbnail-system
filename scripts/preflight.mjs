@@ -1,6 +1,8 @@
 import { fields, point } from './environment.mjs';
 import { camera, object, transform, values } from './production.mjs';
 import { spatialModel } from './spatial.mjs';
+import { modelGeometry } from './model-geometry.mjs';
+import { measurePose, poseRequirements } from './model-pose.mjs';
 
 const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
 const plus=(a,b)=>a.map((x,i)=>x+b[i]);
@@ -12,19 +14,19 @@ export function assertPreflightFrame(frame=0){
   if(frame!==0)throw Error('Production preflight supports frame 0 only. Render frame 0.');
 }
 
-export function requirePreflight(project,filename,request,frame=0){
+export function requirePreflight(project,filename,request,frame=0,files){
   assertPreflightFrame(frame);
   if(!Array.isArray(request?.subjects)||!request.subjects.length)
     throw Error('Preflight requires at least one subject for a spatial edit or production render');
   const far=project.render?.render_distance??30000;
   if((request.near??1)!==1||(request.far??far)!==far)
     throw Error('Production preflight must use the saved camera clipping planes');
-  const result=preflight(project,filename,request);
+  const result=preflight(project,filename,request,files);
   if(!result.ok)throw Object.assign(Error('Preflight failed'),{preflight:result});
   return result;
 }
 
-function frameProjection(project,near=1,far=project.render?.render_distance??30000) {
+export function frameProjection(project,near=1,far=project.render?.render_distance??30000) {
   if(project.format!==34)throw Error('Camera projection requires a format-34 project');
   if(!Number.isFinite(near)||!Number.isFinite(far)||near<=0||far<=near)throw Error('Invalid clipping planes');
   const {video_width:width,video_height:height}=project.project;
@@ -104,7 +106,7 @@ export function screenQuery(project,request){
   return {frame:0,size:[width,height],camera:cam.t.id,results};
 }
 
-export function preflight(project,filename,request) {
+export function preflight(project,filename,request,files) {
   fields(request,['subjects','near','far','requireNativeDimensions','allowDistortedTerrain'],'preflight');
   if(project.format!==34)throw Error('Preflight requires a format-34 project');
   const {subjects=[],near=1,far=project.render?.render_distance??30000,
@@ -112,7 +114,8 @@ export function preflight(project,filename,request) {
   if(!Array.isArray(subjects)||subjects.length>64||
     !Array.isArray(allowDistortedTerrain)||allowDistortedTerrain.some(id=>typeof id!=='string')||
     typeof requireNativeDimensions!=='boolean')throw Error('Invalid preflight options');
-  const {cam,width,height,projectPoint}=frameProjection(project,near,far);
+  const projection=frameProjection(project,near,far);
+  const {cam,width,height,projectPoint}=projection;
   const model=spatialModel(project,filename);
   const terrain=model.terrain.map(({id,scale})=>{
     const result=!scale?'unknown':scale.some(n=>Math.abs(n-1)>1e-7)?'distorted':'native';
@@ -126,26 +129,45 @@ export function preflight(project,filename,request) {
       ?model.clearance(eyeAtNear,at):{status:'not-projected'}};
   }
   const results=subjects.map(subject=>{
-    fields(subject,['id','at','offsets','allowCrop','requireAir','requireVisible','margin'],'subject');
-    const {id,at,offsets=[[0,0,0]],allowCrop=false,requireAir=false,requireVisible=false,margin=0}=subject;
-    if((id===undefined)===(at===undefined)||![allowCrop,requireAir,requireVisible].every(x=>typeof x==='boolean')||
+    fields(subject,['id','at','offsets','allowCrop','requireAir','requireVisible','margin','requireGeometry','orientation'],'subject');
+    const {id,at,offsets=[[0,0,0]],allowCrop=false,requireAir=false,requireVisible=false,margin=0,requireGeometry=false,orientation}=subject;
+    if((id===undefined)===(at===undefined)||![allowCrop,requireAir,requireVisible,requireGeometry].every(x=>typeof x==='boolean')||
       !Array.isArray(offsets)||!offsets.length||offsets.length>128||
       !Number.isFinite(margin)||margin<0||margin>=Math.min(width,height)/2)throw Error('Invalid preflight subject');
-    const anchor=id===undefined?xyz(at,'at'):transform(project,object(project,id),[0,0,0]);
+    const timeline=id===undefined?null:object(project,id);
+    let cuboids, geometryError;
+    if(timeline?.type==='model'&&subject.offsets===undefined){
+      try { cuboids=modelGeometry(project,filename,timeline,files); }
+      catch(error) { geometryError=error.message; }
+    }
+    const anchor=cuboids?.transform.world.origin??(timeline?transform(project,timeline,[0,0,0]):xyz(at,'at'));
     const occupancy=model.occupancy(anchor);
     const mesh=model.meshTimelines.has(id)&&subject.offsets===undefined?model.mesh(id):undefined;
     const samples=mesh?mesh.landmarks.map(at=>sample(at,margin)):
       offsets.map(offset=>sample(plus(anchor,xyz(offset,'offset')),margin));
-    const geometry=mesh?mesh.points.map(at=>sample(at,margin,false)):samples;
+    const points=mesh?.points??cuboids?.points;
+    const geometry=points?points.map(at=>sample(at,margin,false)):samples;
+    const coverage=points?(mesh?'mesh':'cuboid'):timeline?(subject.offsets?'landmarks':'pivot-only'):'point';
+    const nearPlaneClipped=!!points&&geometry.some(s=>s.depth<near)&&geometry.some(s=>s.depth>=near);
     const pixels=geometry.filter(s=>s.pixel&&s.clip!=='near'&&s.clip!=='far').map(s=>s.pixel);
     const pixelBounds=pixels.length?{
       min:[0,1].map(i=>pixels.reduce((min,p)=>Math.min(min,p[i]),Infinity)),
-      max:[0,1].map(i=>Math.max(...pixels.map(p=>p[i])))
+      max:[0,1].map(i=>pixels.reduce((max,p)=>Math.max(max,p[i]),-Infinity))
     }:null;
     const framing=geometry.every(s=>s.clip==='inside'||allowCrop&&['frame','margin'].includes(s.clip));
     const visibility=samples.every(s=>allowCrop&&s.clip==='frame'||s.visibility.status==='clear');
-    return {id,anchor,occupancy,samples,pixelBounds,...(mesh&&{mesh:{vertexCount:mesh.points.length,localBounds:mesh.local,worldBounds:mesh.world}}),
-      ok:framing&&(!requireAir||occupancy.status==='clear')&&(!requireVisible||visibility)};
+    let pose;
+    if(orientation){
+      fields(orientation,['calibration','expect'],'orientation');
+      if(!cuboids) pose={ok:false,errors:['Orientation requires supported cuboid geometry']};
+      else {
+        const measured=measurePose(cuboids,projection,orientation.calibration);
+        pose={measured,...poseRequirements(measured,orientation.expect)};
+      }
+    }
+    return {id,anchor,occupancy,samples,pixelBounds,...(pose&&{orientation:pose}),...(mesh&&{mesh:{vertexCount:mesh.points.length,localBounds:mesh.local,worldBounds:mesh.world}}),
+      geometry:{coverage,pointCount:geometry.length,nearPlaneClipped,wholeObjectInFrame:points?geometry.every(s=>s.clip==='inside'):null,...(geometryError&&{reason:geometryError})},
+      ok:framing&&(!pose||pose.ok)&&(!requireGeometry||!!points)&&(!requireAir||occupancy.status==='clear')&&(!requireVisible||visibility)};
   });
   return {frame:0,size:[width,height],camera:cam.t.id,near,far,terrain,subjects:results,
     ok:results.every(s=>s.ok)&&(!requireNativeDimensions||terrain.every(t=>t.allowed||t.status==='native'))};

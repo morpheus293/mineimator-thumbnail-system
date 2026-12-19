@@ -1,0 +1,53 @@
+✔ Claymore native position, inclination, twist, reverse and replacement (31891.194ms)
+✔ Claymore tip clips even with a visible anchor (17.0847ms)
+✔ historical Claymore receipts only sampled one point (4.0695ms)
+✔ serializes native repeat axes and shares a template independently of placement (40.3836ms)
+✔ rejects invalid repeat, ambiguous placement and invalid native state (131.1973ms)
+✔ scenery builds deduplicate staging and preserve resource and cache on relocation (117.6726ms)
+✔ scenery filename includes source and renderer pack content and rejects unsupported files (15.33ms)
+✔ selects the renderer version with newer archives present (7.0414ms)
+✔ discovers all native kinds and retains registry search (1169.6317ms)
+✔ resolves model variants and nested parts, block defaults, and exact items (552.6631ms)
+✔ rejects misspellings, ambiguous IDs and invalid states (0.6311ms)
+✔ retrieves exact texture bytes and reports content-addressed cache provenance (535.8816ms)
+✔ builds native scene without a catalog, validates hierarchy and reuses the build cache (1301.0658ms)
+✔ supports mixed catalog and native texture builds and rejects crossed selectors (554.1627ms)
+✔ orientation rejects the right framing with wrong twist, front or edge (0.9815ms)
+✔ independent native 4K markers verify pivots, part offset and scale modes (8703.631ms)
+✔ native 4K face colors independently identify front, back and both edges (12671.9274ms)
+﹣ registers separate authored variants and reproduces the verified cache fixture (0.7613ms) # SKIP
+﹣ build stages mesh dependencies and Phase 3 ignores the carrier for terrain (0.1307ms) # SKIP
+✔ terrain, camera and subject revisions require a nonempty preflight before writing (579.5902ms)
+✔ legacy spatial patch and camera placement alias enforce the same gate (237.5508ms)
+✔ render requires checks and rejects a nonzero frame before contacting the bridge (328.3729ms)
+✔ frame-zero render reruns a matching receipt and rejects an edited project with a stale receipt (281.4447ms)
+✔ imported cache tracks region bytes and a legacy or changed project opens with a fresh cache key (387.977ms)
+✔ camera depth reconstructs a cropped screen anchor and yields the builder camera-space coordinates (83.3153ms)
+✔ plane intersection honors camera yaw, and camera-parallel span matching honors the vertical FOV and aspect (83.0605ms)
+✔ single-image inversion requires exactly one constraint (86.3001ms)
+✔ parallel and backwards plane rays yield no scene placement (90.4693ms)
+✔ asymmetric world selection uses the X extent and the inverse preserves negative cells (80.0208ms)
+﹣ historical Anvil targets, support and finite visibility segments (0.0881ms) # SKIP
+﹣ edited procedural repeat intersects the earlier hero position (0.0681ms) # SKIP
+✔ generated terrain shares occupancy, contact elevation and clearance queries (82.026ms)
+﹣ preflight detects terrain distortion and matches historical camera projections (0.1392ms) # SKIP
+✔ preflight differentiates an empty subject behind a wall and a partial-block unknown (159.6395ms)
+✔ preflight separates near/far clipping, edge clipping and allowed crop (81.0273ms)
+﹣ revision checks proposed placement before saving or rendering (0.0471ms) # SKIP
+﹣ project-only receipts preserve intended 2x sampling and all changed IDs (0.0732ms) # SKIP
+✔ layers a flat field in two cuboids and queries arbitrary coordinates at a shifted origin (3.6972ms)
+✔ rasterizes concave polygon and holes using cell centers and preserves gaps (0.6154ms)
+✔ subtraction exposes cave floors, keeps the roof and supports ceilings and fluid cells (2.2427ms)
+✔ matches an independent voxel oracle after many overlapping fills, layered overwrites and cuts (41.7494ms)
+✔ ramps, jitter, weighted layers and spaced vegetation are deterministic (5.9702ms)
+✔ guards empty/outside placement, malformed geometry, impossible scatter and explicit placement conflicts (0.9323ms)
+✔ OP builder resolves a transformed custom-model ground anchor and reuses its build receipt (54.9466ms)
+✔ generated terrain coexists with staged scenery and validates every palette entry (44.6465ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 7
+ℹ todo 0
+ℹ duration_ms 61383.631

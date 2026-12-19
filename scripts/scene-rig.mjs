@@ -29,7 +29,7 @@ export function rotationMatrix(rotation) {
   const rz = [[cz,-sz,0],[sz,cz,0],[0,0,1]];
   return multiply(multiply(rz,rx),ry);
 }
-function nativeRotation(m) {
+export function nativeRotation(m) {
   const pitch = Math.asin(Math.max(-1,Math.min(1,m[2][1])));
   if (Math.abs(Math.cos(pitch)) < 1e-7) {
     return [-pitch/radians,0,-Math.atan2(m[1][0],m[0][0])/radians];

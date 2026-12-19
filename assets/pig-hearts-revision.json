@@ -6,7 +6,7 @@
   ],
   "preflight": {
     "subjects": [
-      {"id":"t15"},
+      {"id":"t15","allowCrop":true},
       {"id":"t138","allowCrop":true}
     ]
   },

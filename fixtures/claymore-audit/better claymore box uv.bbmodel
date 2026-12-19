@@ -1,0 +1,3431 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": true
+  },
+  "name": "better claymore",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 64,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        28,
+        13,
+        0
+      ],
+      "to": [
+        32,
+        16,
+        2
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            6,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            12,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            2,
+            8,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            2,
+            2,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            6,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "22f6c230-3173-f657-e9c8-8e469807468f",
+      "uv_offset": [
+        0,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        27,
+        9,
+        0
+      ],
+      "to": [
+        28,
+        15,
+        2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            2,
+            16,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            13,
+            2,
+            15,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            2,
+            19,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            2,
+            18,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            2,
+            15,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17,
+            0,
+            16,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ded44c6e-12f0-8b12-ec89-7284482501eb",
+      "uv_offset": [
+        13,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        25,
+        8,
+        0
+      ],
+      "to": [
+        27,
+        14,
+        2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            2,
+            24,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            2,
+            22,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            2,
+            28,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            2,
+            26,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            2,
+            22,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            0,
+            24,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "dd35050a-fecf-c75c-e330-01847030f81c",
+      "uv_offset": [
+        20,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        16,
+        10,
+        0
+      ],
+      "to": [
+        17,
+        13,
+        2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            31,
+            2,
+            32,
+            5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            29,
+            2,
+            31,
+            5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            34,
+            2,
+            35,
+            5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            2,
+            34,
+            5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            2,
+            31,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            33,
+            0,
+            32,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0cefe1fd-42d6-acb3-6886-90c647ea65cd",
+      "uv_offset": [
+        29,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        28,
+        11,
+        0
+      ],
+      "to": [
+        31,
+        13,
+        2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            2,
+            41,
+            4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            36,
+            2,
+            38,
+            4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            43,
+            2,
+            46,
+            4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            41,
+            2,
+            43,
+            4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            41,
+            2,
+            38,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            44,
+            0,
+            41,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ba691b14-c800-0129-14bb-3026627dbc24",
+      "uv_offset": [
+        36,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        18,
+        0,
+        0
+      ],
+      "to": [
+        19,
+        12,
+        2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            2,
+            50,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            47,
+            2,
+            49,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            2,
+            53,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            2,
+            52,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            2,
+            49,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            0,
+            50,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5cafa0ba-468d-03fa-ab99-747046c5b1ff",
+      "uv_offset": [
+        47,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        23,
+        6,
+        0
+      ],
+      "to": [
+        25,
+        12,
+        2
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            56,
+            2,
+            58,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            2,
+            56,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            2,
+            62,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            2,
+            60,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            2,
+            56,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            60,
+            0,
+            58,
+            2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d2c0bbef-de4f-be81-a09e-c5758dc3998b",
+      "uv_offset": [
+        54,
+        0
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        15,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            17,
+            3,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            17,
+            2,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            17,
+            6,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            17,
+            5,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            17,
+            2,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            15,
+            3,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2b010554-5980-33b6-b13f-0a14a963ea66",
+      "uv_offset": [
+        0,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        17,
+        10,
+        0
+      ],
+      "to": [
+        18,
+        11,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            17,
+            10,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            17,
+            9,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            17,
+            13,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            17,
+            12,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            17,
+            9,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            15,
+            10,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "020ad59a-d55b-8f7b-2f4c-735f706c1555",
+      "uv_offset": [
+        7,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        19,
+        4,
+        0
+      ],
+      "to": [
+        23,
+        11,
+        2
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            17,
+            20,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            17,
+            16,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            17,
+            26,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            17,
+            22,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            17,
+            16,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            15,
+            20,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "97b0ff0b-e52c-ad48-a1ba-5ecbaf202bc1",
+      "uv_offset": [
+        14,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        28,
+        10,
+        0
+      ],
+      "to": [
+        29,
+        11,
+        2
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            29,
+            17,
+            30,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            27,
+            17,
+            29,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            17,
+            33,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            30,
+            17,
+            32,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            17,
+            29,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            31,
+            15,
+            30,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2386dd40-6a6c-b29a-7e81-d717f90f4021",
+      "uv_offset": [
+        27,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        17,
+        -1,
+        0
+      ],
+      "to": [
+        18,
+        8,
+        2
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            36,
+            17,
+            37,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            17,
+            36,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            17,
+            40,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            17,
+            39,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            17,
+            36,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            15,
+            37,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1ec3a920-6d22-722e-3999-23cd538292bc",
+      "uv_offset": [
+        34,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        25,
+        7,
+        0
+      ],
+      "to": [
+        26,
+        8,
+        2
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            43,
+            17,
+            44,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            41,
+            17,
+            43,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            46,
+            17,
+            47,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            17,
+            46,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            17,
+            43,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            15,
+            44,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "56bc0b6c-fd2d-5c95-326c-baa43bc4354c",
+      "uv_offset": [
+        41,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        16,
+        5,
+        0
+      ],
+      "to": [
+        17,
+        6,
+        2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            17,
+            51,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            48,
+            17,
+            50,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            17,
+            54,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            51,
+            17,
+            53,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51,
+            17,
+            50,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            15,
+            51,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "291f35a1-6d11-f34d-7aad-a46f38d6864f",
+      "uv_offset": [
+        48,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        23,
+        5,
+        0
+      ],
+      "to": [
+        24,
+        6,
+        2
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            57,
+            17,
+            58,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            17,
+            57,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            17,
+            61,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            58,
+            17,
+            60,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            17,
+            57,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            59,
+            15,
+            58,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1fbf882c-e09f-670b-2afd-a0e77c9e2eb5",
+      "uv_offset": [
+        55,
+        15
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        16,
+        -2,
+        0
+      ],
+      "to": [
+        17,
+        4,
+        2
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            29,
+            3,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            29,
+            2,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            29,
+            6,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            29,
+            5,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            29,
+            2,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            27,
+            3,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1c3d8e13-671a-8849-5914-1df6867c11df",
+      "uv_offset": [
+        0,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        19,
+        2,
+        0
+      ],
+      "to": [
+        21,
+        4,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            29,
+            11,
+            31
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            29,
+            9,
+            31
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            13,
+            29,
+            15,
+            31
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            29,
+            13,
+            31
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            11,
+            29,
+            9,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            27,
+            11,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b3aa9834-1b53-0ec9-6127-4c85f1c8684c",
+      "uv_offset": [
+        7,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        21,
+        3,
+        0
+      ],
+      "to": [
+        22,
+        4,
+        2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            29,
+            19,
+            30
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            29,
+            18,
+            30
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            29,
+            22,
+            30
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            29,
+            21,
+            30
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            29,
+            18,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            27,
+            19,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b2c695e7-16ed-a8a3-f76d-72aa1c782272",
+      "uv_offset": [
+        16,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        15,
+        -3,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        2
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            29,
+            26,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            29,
+            25,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            29,
+            29,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            29,
+            28,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            29,
+            25,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            27,
+            26,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a377a354-a68e-39a8-deb0-a0056bb954ba",
+      "uv_offset": [
+        23,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        14,
+        -4,
+        0
+      ],
+      "to": [
+        15,
+        2,
+        2
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            29,
+            33,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            29,
+            32,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            29,
+            36,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            33,
+            29,
+            35,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            33,
+            29,
+            32,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34,
+            27,
+            33,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1c71cfed-120c-122b-9ad4-5eb0cf76a939",
+      "uv_offset": [
+        30,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        19,
+        1,
+        0
+      ],
+      "to": [
+        20,
+        2,
+        2
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            29,
+            40,
+            30
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            29,
+            39,
+            30
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42,
+            29,
+            43,
+            30
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            29,
+            42,
+            30
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            29,
+            39,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            41,
+            27,
+            40,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ebf36bb0-eaa9-c8de-77d5-c20640b92538",
+      "uv_offset": [
+        37,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13,
+        -5,
+        0
+      ],
+      "to": [
+        14,
+        1,
+        2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            29,
+            47,
+            35
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            29,
+            46,
+            35
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            29,
+            50,
+            35
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            47,
+            29,
+            49,
+            35
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            47,
+            29,
+            46,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            27,
+            47,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b484d501-0d79-86de-81ca-dd3415510d1f",
+      "uv_offset": [
+        44,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12,
+        -12,
+        0
+      ],
+      "to": [
+        13,
+        0,
+        2
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            29,
+            54,
+            41
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            51,
+            29,
+            53,
+            41
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            56,
+            29,
+            57,
+            41
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            29,
+            56,
+            41
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            29,
+            53,
+            27
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            27,
+            54,
+            29
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ba0cb1c7-b83f-1766-e467-88a8f3f83129",
+      "uv_offset": [
+        51,
+        27
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4,
+        -4,
+        0
+      ],
+      "to": [
+        6,
+        -1,
+        2
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            44,
+            4,
+            47
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            44,
+            2,
+            47
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            44,
+            8,
+            47
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            44,
+            6,
+            47
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            44,
+            2,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            42,
+            4,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "728e2d8f-a4df-1a80-b0af-66f845ec7992",
+      "uv_offset": [
+        0,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11,
+        -11,
+        0
+      ],
+      "to": [
+        12,
+        -1,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            44,
+            12,
+            54
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            9,
+            44,
+            11,
+            54
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            44,
+            15,
+            54
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            44,
+            14,
+            54
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            44,
+            11,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            13,
+            42,
+            12,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9a613aff-0da8-a893-a9bf-1c59880b6b22",
+      "uv_offset": [
+        9,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        -11,
+        0
+      ],
+      "to": [
+        7,
+        -2,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            44,
+            19,
+            53
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            44,
+            18,
+            53
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            44,
+            22,
+            53
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            44,
+            21,
+            53
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            44,
+            18,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            42,
+            19,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0891d2e0-6724-a932-d82d-ae2733104f7e",
+      "uv_offset": [
+        16,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10,
+        -10,
+        0
+      ],
+      "to": [
+        11,
+        -2,
+        2
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            25,
+            44,
+            26,
+            52
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            44,
+            25,
+            52
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            44,
+            29,
+            52
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            26,
+            44,
+            28,
+            52
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            44,
+            25,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            27,
+            42,
+            26,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5b4e71a8-d009-3e58-1a11-83ab8dc4edfb",
+      "uv_offset": [
+        23,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7,
+        -10,
+        0
+      ],
+      "to": [
+        8,
+        -3,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            44,
+            33,
+            51
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            44,
+            32,
+            51
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            44,
+            36,
+            51
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            33,
+            44,
+            35,
+            51
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            33,
+            44,
+            32,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34,
+            42,
+            33,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f6bd2468-6d52-c01a-7672-924b41b2dfbe",
+      "uv_offset": [
+        30,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        9,
+        -10,
+        0
+      ],
+      "to": [
+        10,
+        -3,
+        2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            44,
+            40,
+            51
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            44,
+            39,
+            51
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            42,
+            44,
+            43,
+            51
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            44,
+            42,
+            51
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            40,
+            44,
+            39,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            41,
+            42,
+            40,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1525d8d6-6e3e-b425-0b1f-5cf81636b08d",
+      "uv_offset": [
+        37,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        -5,
+        0
+      ],
+      "to": [
+        6,
+        -4,
+        2
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            46,
+            44,
+            47,
+            45
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            44,
+            44,
+            46,
+            45
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            44,
+            50,
+            45
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            47,
+            44,
+            49,
+            45
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            47,
+            44,
+            46,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            42,
+            47,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7b877412-42af-722f-bc1d-b9e284ea579a",
+      "uv_offset": [
+        44,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8,
+        -9,
+        0
+      ],
+      "to": [
+        9,
+        -4,
+        2
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            44,
+            54,
+            49
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            51,
+            44,
+            53,
+            49
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            56,
+            44,
+            57,
+            49
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            44,
+            56,
+            49
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            44,
+            53,
+            42
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            42,
+            54,
+            44
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "35394480-a55f-0913-6ca4-f5d952fe08c9",
+      "uv_offset": [
+        51,
+        42
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        -12,
+        0
+      ],
+      "to": [
+        6,
+        -8,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            57,
+            3,
+            61
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            57,
+            2,
+            61
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            57,
+            6,
+            61
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            57,
+            5,
+            61
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            57,
+            2,
+            55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            55,
+            3,
+            57
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "dcc928a8-c954-36eb-ef8c-79d303a2f204",
+      "uv_offset": [
+        0,
+        55
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4,
+        -13,
+        0
+      ],
+      "to": [
+        5,
+        -9,
+        2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            57,
+            10,
+            61
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            57,
+            9,
+            61
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            57,
+            13,
+            61
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10,
+            57,
+            12,
+            61
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            57,
+            9,
+            55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            11,
+            55,
+            10,
+            57
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a46843c4-c82f-43c8-e102-070b1a74dc3a",
+      "uv_offset": [
+        7,
+        55
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3,
+        -14,
+        0
+      ],
+      "to": [
+        4,
+        -10,
+        2
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            57,
+            17,
+            61
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            57,
+            16,
+            61
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            57,
+            20,
+            61
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            57,
+            19,
+            61
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            57,
+            16,
+            55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            55,
+            17,
+            57
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "20e420c2-9881-9456-c238-aab9cb15f0a2",
+      "uv_offset": [
+        14,
+        55
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13,
+        -12,
+        0
+      ],
+      "to": [
+        14,
+        -10,
+        2
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            57,
+            24,
+            59
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            57,
+            23,
+            59
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            57,
+            27,
+            59
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            57,
+            26,
+            59
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            57,
+            23,
+            55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            25,
+            55,
+            24,
+            57
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ee53f511-ed4a-2606-b7d9-41449579150d",
+      "uv_offset": [
+        21,
+        55
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2,
+        -16,
+        0
+      ],
+      "to": [
+        3,
+        -11,
+        2
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            30,
+            57,
+            31,
+            62
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            57,
+            30,
+            62
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            33,
+            57,
+            34,
+            62
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            57,
+            33,
+            62
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            31,
+            57,
+            30,
+            55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            32,
+            55,
+            31,
+            57
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "07c627ce-c329-90e3-59e1-f9d0b29a3b3f",
+      "uv_offset": [
+        28,
+        55
+      ],
+      "mirror_uv": false
+    },
+    {
+      "name": "brimstone-item-opaque",
+      "box_uv": true,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        -16,
+        0
+      ],
+      "to": [
+        2,
+        -12,
+        2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            57,
+            39,
+            61
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            57,
+            37,
+            61
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            41,
+            57,
+            43,
+            61
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            57,
+            41,
+            61
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            57,
+            37,
+            55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            41,
+            55,
+            39,
+            57
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d2b2fc32-7074-45a9-14df-f55363546402",
+      "uv_offset": [
+        35,
+        55
+      ],
+      "mirror_uv": false
+    }
+  ],
+  "groups": [
+    {
+      "name": "brimstone-item-opaque",
+      "uuid": "8667d295-6eac-eb45-778b-916903982b6f",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "8667d295-6eac-eb45-778b-916903982b6f",
+      "isOpen": true,
+      "children": [
+        "22f6c230-3173-f657-e9c8-8e469807468f",
+        "ded44c6e-12f0-8b12-ec89-7284482501eb",
+        "dd35050a-fecf-c75c-e330-01847030f81c",
+        "0cefe1fd-42d6-acb3-6886-90c647ea65cd",
+        "ba691b14-c800-0129-14bb-3026627dbc24",
+        "5cafa0ba-468d-03fa-ab99-747046c5b1ff",
+        "d2c0bbef-de4f-be81-a09e-c5758dc3998b",
+        "2b010554-5980-33b6-b13f-0a14a963ea66",
+        "020ad59a-d55b-8f7b-2f4c-735f706c1555",
+        "97b0ff0b-e52c-ad48-a1ba-5ecbaf202bc1",
+        "2386dd40-6a6c-b29a-7e81-d717f90f4021",
+        "1ec3a920-6d22-722e-3999-23cd538292bc",
+        "56bc0b6c-fd2d-5c95-326c-baa43bc4354c",
+        "291f35a1-6d11-f34d-7aad-a46f38d6864f",
+        "1fbf882c-e09f-670b-2afd-a0e77c9e2eb5",
+        "1c3d8e13-671a-8849-5914-1df6867c11df",
+        "b3aa9834-1b53-0ec9-6127-4c85f1c8684c",
+        "b2c695e7-16ed-a8a3-f76d-72aa1c782272",
+        "a377a354-a68e-39a8-deb0-a0056bb954ba",
+        "1c71cfed-120c-122b-9ad4-5eb0cf76a939",
+        "ebf36bb0-eaa9-c8de-77d5-c20640b92538",
+        "b484d501-0d79-86de-81ca-dd3415510d1f",
+        "ba0cb1c7-b83f-1766-e467-88a8f3f83129",
+        "728e2d8f-a4df-1a80-b0af-66f845ec7992",
+        "9a613aff-0da8-a893-a9bf-1c59880b6b22",
+        "0891d2e0-6724-a932-d82d-ae2733104f7e",
+        "5b4e71a8-d009-3e58-1a11-83ab8dc4edfb",
+        "f6bd2468-6d52-c01a-7672-924b41b2dfbe",
+        "1525d8d6-6e3e-b425-0b1f-5cf81636b08d",
+        "7b877412-42af-722f-bc1d-b9e284ea579a",
+        "35394480-a55f-0913-6ca4-f5d952fe08c9",
+        "dcc928a8-c954-36eb-ef8c-79d303a2f204",
+        "a46843c4-c82f-43c8-e102-070b1a74dc3a",
+        "20e420c2-9881-9456-c238-aab9cb15f0a2",
+        "ee53f511-ed4a-2606-b7d9-41449579150d",
+        "07c627ce-c329-90e3-59e1-f9d0b29a3b3f",
+        "d2b2fc32-7074-45a9-14df-f55363546402"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "better claymore box uv.png",
+      "relative_path": "better claymore box uv.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 128,
+      "uv_width": 64,
+      "uv_height": 128,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "2517dac9-2d0a-b96d-36e2-7fdb9c0f7475",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

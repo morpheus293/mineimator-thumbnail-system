@@ -1,0 +1,171 @@
+{
+  "project": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-19\\new-chat-4\\work\\native-claymore-a6v2ZP\\replacement\\Scene.miproject",
+  "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-19\\new-chat-4\\work\\native-claymore-a6v2ZP\\replacement\\replacement.png",
+  "sha256": "70c93324cc41903d5ff7d0b10ec78ccd73c0885146c074d4bb525ef10682680c",
+  "bridgeCalls": 4,
+  "projectOpenMs": 184.43910000000002,
+  "nativeRenderMs": 3657.858,
+  "terrainCaches": [],
+  "rendered": true,
+  "supersampling": 1,
+  "sourceHash": "92048ec882e156f36a83eaec086b1f72e5f20a3f77e9f6422f97574cd7b64eac",
+  "verification": {
+    "command": "applied",
+    "export": "exported",
+    "geometry": "whole-object",
+    "visual": "not-verified"
+  },
+  "projectHash": "f2b470b772aac0e982fe9270cd41b36ff2197dddc5ffb0c3e077f814766fcec2",
+  "meshDependencies": {},
+  "operations": [
+    {
+      "id": "scene_claymore",
+      "op": "replaceItemModel",
+      "model": "mit_model_47ee48db76208085.mimodel",
+      "source": {
+        "grip": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "tip": [
+          15.5,
+          0.5,
+          15.5
+        ],
+        "guard": [
+          4,
+          0.5,
+          5
+        ]
+      },
+      "target": {
+        "grip": [
+          -1,
+          -1,
+          -15
+        ],
+        "tip": [
+          -31,
+          -1,
+          15
+        ],
+        "guard": [
+          -8,
+          -1,
+          -6
+        ]
+      },
+      "atlas": "better claymore box uv.png",
+      "landmarkErrorsPx": [
+        0,
+        0,
+        0
+      ],
+      "scale": 0.375,
+      "thicknessWorld": 0.7500000000000178,
+      "scaleResize": false
+    }
+  ],
+  "preflightRequest": {
+    "subjects": [
+      {
+        "id": "scene_claymore",
+        "requireGeometry": true
+      }
+    ]
+  },
+  "preflight": {
+    "frame": 0,
+    "size": [
+      3840,
+      2160
+    ],
+    "camera": "RTHCGP8RE962O709",
+    "near": 1,
+    "far": 30000,
+    "terrain": [
+      {
+        "id": "t2",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "status": "native",
+        "allowed": false
+      }
+    ],
+    "subjects": [
+      {
+        "id": "scene_claymore",
+        "anchor": [
+          -4.56369949821088,
+          -33.09347976436267,
+          187.5781750476815
+        ],
+        "occupancy": {
+          "id": "t2",
+          "cell": [
+            91,
+            130,
+            225
+          ],
+          "block": "minecraft:air",
+          "status": "clear",
+          "provenance": "anvil",
+          "center": [
+            -8,
+            -40,
+            189.65476
+          ]
+        },
+        "samples": [
+          {
+            "at": [
+              -4.56369949821088,
+              -33.09347976436267,
+              187.5781750476815
+            ],
+            "depth": 42.8978569383917,
+            "pixel": [
+              1737.86248529078,
+              1557.1756682160692
+            ],
+            "clip": "inside",
+            "visibility": {
+              "status": "clear"
+            }
+          }
+        ],
+        "pixelBounds": {
+          "min": [
+            1826.684434095935,
+            872.9309823175907
+          ],
+          "max": [
+            2488.435185440099,
+            1996.9741790085366
+          ]
+        },
+        "geometry": {
+          "coverage": "cuboid",
+          "pointCount": 296,
+          "nearPlaneClipped": false,
+          "wholeObjectInFrame": true
+        },
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "timings": {
+    "editingMs": 5.321000000000012,
+    "preflightMs": 12.60069999999999,
+    "dependencyCopyMs": 14.541600000000003,
+    "serializationWriteMs": 5.285800000000009,
+    "renderingMs": 3886.098,
+    "commandTotalMs": 3935.9997
+  },
+  "engineKeptRunning": true
+}

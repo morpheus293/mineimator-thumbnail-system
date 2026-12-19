@@ -1,0 +1,1 @@
+{"schema":1,"render":{"supersampling":1},"operations":[{"id":"scene_claymore","op":"poseModel","calibration":{"grip":[-1,-1,-15],"tip":[-31,-1,15],"guard":[-8,-1,-6],"front":[0,-1,0],"edge":[1,0,1]},"center":[0.61,0.5],"height":0.74,"inclination":60}],"preflight":{"subjects":[{"id":"scene_claymore","requireGeometry":true}]}}

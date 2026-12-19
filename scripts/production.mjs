@@ -10,12 +10,15 @@ import {sceneryFormats} from './scenery.mjs';
 import {projectMeshes} from './mesh-bundle.mjs';
 import {assertPreflightFrame,requirePreflight} from './preflight.mjs';
 import {refreshImportedWorlds,importedWorldKeys} from './imported-world.mjs';
+import {editModelPose} from './model-pose.mjs';
+import {replaceItemModel} from './replace-model.mjs';
+import {apply,sceneTransforms} from './native-transform.mjs';
 const home=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'), axes=['X','Y','Z'];
 const plus=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=a=>{let n=Math.hypot(...a);if(n<1e-9)throw Error('Zero direction');return a.map(x=>x/n);};
 const save=(f,v)=>{fs.mkdirSync(path.dirname(path.resolve(f)),{recursive:true});const tmp=f+'.tmp';fs.writeFileSync(tmp,JSON.stringify(v,null,2));fs.renameSync(tmp,f);};
 const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 function validateSpec(spec){
- const allowed={particle:['block','position','count','size','radius'],orientWeapon:['asset','calibration','rotation','rotationDelta','viewAim','target','targetAnchor','forward','up','gripObject','handAnchor','gripWorld','gripCamera'],placeCamera:['position','rotation','anchor'],blobShadow:['shadow','position','groundZ','radius','opacity','bias','heading','castShadow'],texture:['resource','asset'],transform:['position','rotation','scale'],castShadow:['enabled']};
+ const allowed={poseModel:['calibration','center','height','inclination','frontTilt','twist','rotation','expect'],replaceItemModel:['model','source','target','landmarkTolerancePx'],particle:['block','position','count','size','radius'],orientWeapon:['asset','calibration','rotation','rotationDelta','viewAim','target','targetAnchor','forward','up','gripObject','handAnchor','gripWorld','gripCamera'],placeCamera:['position','rotation','anchor'],blobShadow:['shadow','position','groundZ','radius','opacity','bias','heading','castShadow'],texture:['resource','asset'],transform:['position','rotation','scale'],castShadow:['enabled']};
  for(const key of Object.keys(spec))if(!['schema','operations','size','render','overwriteProject','preflight'].includes(key))throw Error('Unknown revision field '+key);
  if(spec.schema!==1||!Array.isArray(spec.operations))throw Error('Revision needs schema:1 and operations array');
  for(const op of spec.operations){if(!allowed[op.op])throw Error('Unknown operation '+op.op);for(const key of Object.keys(op))if(!['op','id',...allowed[op.op]].includes(key))throw Error('Unknown '+op.op+' field '+key);if(op.op!=='texture'&&!op.id)throw Error(op.op+' needs id');
@@ -31,7 +34,12 @@ function parent(p,t){return t.parent&&t.parent!=='root'?object(p,t.parent):null;
 function transform(p,t,point,direction=false){let v=scaledAnchor(point,take(t,'SCA',1),take(t,'ROT',0));if(!direction)v=plus(v,take(t,'POS',0));const par=parent(p,t);if(par){for(const key of ['position','rotation','scale'])if(t.inherit?.[key]===false||t['inherit_'+key]===false)throw Error('World anchor requires normal transform inheritance on '+t.id);return transform(p,par,v,direction);}return v;}
 function inverseLocal(t,v,direction=false){if(!direction)v=minus(v,take(t,'POS',0));const r=rotationMatrix(take(t,'ROT',0)),s=take(t,'SCA',1);if(s.some(x=>Math.abs(x)<1e-9))throw Error('Zero scale in anchor chain');return axes.map((_,i)=>dot(r.map(row=>row[i]),v)/s[i]);}
 function inverse(p,t,v,direction=false){const par=parent(p,t);return inverseLocal(t,par?inverse(p,par,v,direction):v,direction);}
-function camera(p){const t=object(p,p.project.view_main_camera);return {t,origin:transform(p,t,[0,0,0]),right:unit(transform(p,t,[-1,0,0],true)),up:unit(transform(p,t,[0,0,1],true)),forward:unit(transform(p,t,[0,1,0],true))};}
+function camera(p){
+ const t=object(p,p.project.view_main_camera);
+ const {world}=sceneTransforms(p)(t);
+ const direction=v=>unit(apply(world.linear,v));
+ return {t,origin:world.origin,right:direction([-1,0,0]),up:direction([0,0,1]),forward:direction([0,1,0])};
+}
 export { values, take, object, transform, inverse, camera };
 function cameraPoint(p,v){vector(v,'camera position');const c=camera(p);return plus(c.origin,plus(c.right.map(x=>x*v[0]),plus(c.up.map(x=>x*v[1]),c.forward.map(x=>x*v[2]))));}
 function calibration(op){const asset=op.asset?getAsset(op.asset):null,cal={...asset?.calibration,...op.calibration};if(!cal.gripAnchor)throw Error('Weapon needs registry calibration.gripAnchor; use a calibrated asset');vector(cal.gripAnchor,'gripAnchor');return {asset,cal};}
@@ -70,17 +78,24 @@ export function revise(input,specFile,output,png){
  return reviseProject(input,read(specFile),output,png);
 }
 async function reviseProject(input,spec,output,png){const start=performance.now();validateSpec(spec);if(path.resolve(input)===path.resolve(output))throw Error('Use a separate revision project path');if(fs.existsSync(output)&&!spec.overwriteProject)throw Error('Project output exists; choose a new revision path');
- const spatial=spec.size!==undefined||spec.operations.some(op=>['orientWeapon','placeCamera','transform','blobShadow','particle'].includes(op.op));
+ const spatial=spec.size!==undefined||spec.operations.some(op=>['orientWeapon','placeCamera','transform','blobShadow','particle','poseModel','replaceItemModel'].includes(op.op));
  if(png&&spec.operations.some(op=>op.op==='particle'))throw Error('Particle revisions save a project. Play from frame 0 to the burst at frame 1 before exporting in Mine-imator.');
  if(spatial||png||spec.preflight!==undefined)assertPreflightFrame(spec.render?.frame);
  if((spatial||png)&&!spec.preflight)throw Error('Preflight is required for spatial revisions and production renders');
- const p=read(input);validate(p);const sourceHash=hash(input),files=new Map(),receipt=[];let t=performance.now();
+ if(png&&fs.existsSync(png)&&!spec.render?.overwrite)throw Error('Render output exists');
+ const p=read(input);validate(p);
+ if(spec.size){
+  if(!Array.isArray(spec.size)||spec.size.length!==2||spec.size.some(x=>!Number.isInteger(x)||x<1||x>8192))throw Error('Invalid size');
+  [p.project.video_width,p.project.video_height]=spec.size;
+ }const sourceHash=hash(input),files=new Map(),receipt=[];let t=performance.now();
  for(const op of spec.operations){
   let result;
   switch(op.op){
    case 'orientWeapon':
     for(let i=0;i<(op.viewAim?8:1);i++)result=orient(p,op);
     break;
+   case 'poseModel':result=editModelPose(p,input,object(p,op.id),op,files);break;
+   case 'replaceItemModel':result=replaceItemModel(p,input,object(p,op.id),op,files);break;
    case 'placeCamera':result=placeCamera(p,op);break;
    case 'blobShadow':result=blob(p,op,files);break;
    case 'particle':result=particle(p,op);break;
@@ -99,29 +114,37 @@ async function reviseProject(input,spec,output,png){const start=performance.now(
   }
   receipt.push({...op,...result});
  }
- if(spec.size){if(!Array.isArray(spec.size)||spec.size.length!==2||spec.size.some(x=>!Number.isInteger(x)||x<1||x>8192))throw Error('Invalid size');[p.project.video_width,p.project.video_height]=spec.size;}validate(p);const editingMs=performance.now()-t;
+ validate(p);const editingMs=performance.now()-t;
  const supersampling=spec.render?.supersampling??(spec.operations.some(op=>op.op==='blobShadow')
   ?read(path.join(home,'assets/materials.json')).blobShadow.supersampling??1:revisionReceipt(input)?.supersampling??1);
  if(![1,2].includes(supersampling))throw Error('supersampling must be 1 or 2');
  const terrainCaches=refreshImportedWorlds(p,input);
  t=performance.now();
- const preflight=spec.preflight===undefined?undefined:requirePreflight(p,input,spec.preflight,spec.render?.frame);
+ const preflight=spec.preflight===undefined?undefined:requirePreflight(p,input,spec.preflight,spec.render?.frame,files);
  const preflightMs=performance.now()-t;
  const outDir=path.dirname(path.resolve(output));t=performance.now();
  copyProjectDependencies(p,input,output,terrainCaches.map(cache=>cache.from));
  const dependencyCopyMs=performance.now()-t;t=performance.now();
  for(const [name,file] of files){const target=path.join(outDir,name);if(Buffer.isBuffer(file))fs.writeFileSync(target,file);else fs.copyFileSync(file,target);}save(output,p);const serializationWriteMs=performance.now()-t;
- let rendered,renderingMs=0;
+ let rendered,renderingMs=0,exportError;
  if(png){
   t=performance.now();
-  rendered=await productionRender(output,png,spec.render??{},supersampling,importedWorldKeys(p));
+  try{rendered=await productionRender(output,png,spec.render??{},supersampling,importedWorldKeys(p));}
+  catch(error){exportError=error;}
   renderingMs=performance.now()-t;
  }
  if(hash(input)!==sourceHash)throw Error('Source project changed during revision');
- const result={project:path.resolve(output),...rendered,rendered:!!png,supersampling,sourceHash,
+ const result={project:path.resolve(output),...rendered,rendered:!!rendered,supersampling,sourceHash,
+  verification:{command:'applied',export:exportError?'failed':png?'exported':'not-requested',
+   geometry:preflight?(preflight.subjects.every(subject=>subject.geometry.wholeObjectInFrame===true)?'whole-object':'partial'):'not-requested',
+   visual:'not-verified'},
   projectHash:hash(output),meshDependencies:projectMeshes(p,output).hashes,operations:receipt,preflightRequest:spec.preflight,preflight,terrainCaches,
   timings:{editingMs,preflightMs,dependencyCopyMs,serializationWriteMs,renderingMs,commandTotalMs:performance.now()-start},
-  engineKeptRunning:!!png};save(output+'.revision.json',result);return result;
+  engineKeptRunning:!!rendered,
+  ...(exportError&&{exportError:exportError.message})};
+ save(output+'.revision.json',result);
+ if(exportError)throw exportError;
+ return result;
 }
 async function productionRender(project,png,options,supersampling,checkedWorlds){
  const factor=options.supersampling??supersampling;

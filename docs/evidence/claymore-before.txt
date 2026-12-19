@@ -1,0 +1,31 @@
+✖ Claymore tip clips even with a visible anchor (16.5579ms)
+✔ historical Claymore receipts only sampled one point (1.4324ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.5399
+
+✖ failing tests:
+
+test at work\mit-stage\tests\claymore-regression.test.mjs:10:1
+✖ Claymore tip clips even with a visible anchor (16.5579ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/anonc/Documents/Codex/2026-12-19/new-chat-4/work/mit-stage/tests/claymore-regression.test.mjs:17:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

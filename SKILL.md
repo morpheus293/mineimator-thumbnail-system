@@ -45,7 +45,7 @@ A revision file contains `schema:1`, optional `size:[1920,1080]`, and an `operat
 {
   "schema":1,
   "size":[1920,1080],
-  "preflight":{"subjects":[{"id":"t15"},{"id":"t138","allowCrop":true}]},
+  "preflight":{"subjects":[{"id":"t15","allowCrop":true},{"id":"t138","allowCrop":true}]},
   "operations":[
     {"op":"orientWeapon","id":"t138","asset":"deserteagle","viewAim":{"side":"left","slopeDegrees":22.5,"depthRatio":1.7}},
     {"op":"texture","resource":"res_heart","asset":"minecraft/particle/damage"},
@@ -55,6 +55,8 @@ A revision file contains `schema:1`, optional `size:[1920,1080]`, and an `operat
 ```
 
 `orientWeapon` preserves the calibrated world grip and computes the model origin automatically. `viewAim` specifies projected barrel slope and foreshortening; `target` aims at an object; `rotationDelta` gives a local adjustment. `gripObject` plus `handAnchor` snaps to an arm. `placeCamera` attaches an object/group to the camera with `[screenRight,screenUp,depth]` coordinates and an optional model-local anchor. `transform`, `texture`, `blobShadow` and `castShadow` are also supported. Use a calibrated registry asset for held items; do not guess grip coordinates. See the production reference for single-operation `orient`, `place-camera`, `blob`, and `texture` CLI aliases.
+
+For screen-space framing, inclination, face tilt, longitudinal twist and supported item-to-model replacement, use `poseModel` and `replaceItemModel` through `revise`. Require geometry for whole-object checks. Follow the [cuboid model pose and replacement reference](references/model-pose.md) for natural-language examples, axis conventions and rendered verification.
 
 ## Authentic assets and cached materials
 
