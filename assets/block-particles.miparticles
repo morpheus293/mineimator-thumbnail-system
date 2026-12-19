@@ -1,0 +1,38 @@
+{
+  "format": 34,
+  "created_in": "2.0.2",
+  "particles": {
+    "spawn_constant": false,
+    "spawn_amount": 16,
+    "spawn_region_use": true,
+    "spawn_region_type": "sphere",
+    "spawn_region_sphere_radius": 8,
+    "destroy_at_amount": false,
+    "destroy_at_animation_finish": false,
+    "types": [{
+      "id": "particle_fragment",
+      "name": "Block fragment",
+      "temp_type": "templateobj",
+      "temp": "particle_block",
+      "sprite_tex": "default",
+      "sprite_template_tex": "default",
+      "spawn_rate": 1,
+      "angle_speed": 0,
+      "angle_speed_israndom": false,
+      "rot": [0, 0, 0],
+      "rot_israndom": [0, 0, 0],
+      "rot_spd": [0, 0, 0],
+      "rot_spd_israndom": [0, 0, 0],
+      "scale_israndom": true,
+      "scale_random_min": 0.05,
+      "scale_random_max": 0.1375
+    }]
+  },
+  "templates": [{
+    "id": "particle_block",
+    "type": "block",
+    "block": {"name": "stone", "state": {"variant": "stone"}, "tex": "default", "randomize": false}
+  }],
+  "timelines": [],
+  "resources": []
+}

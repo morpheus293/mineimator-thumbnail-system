@@ -1,0 +1,45 @@
+{
+  "name": "Native Minecraft asset sampler",
+  "size": [1120, 630],
+  "camera": { "position": [0, -111, 32], "rotation": [9, 0, 0], "fov": 46 },
+  "background": { "sky_clouds_show": false, "fog_show": false },
+  "objects": [
+    {
+      "id": "alex",
+      "name": "Slim Alex",
+      "native": { "kind": "character", "id": "player", "state": { "type": "slim", "variant": "alex" } },
+      "position": [41, 0, 0],
+      "rotation": [0, 0, 155]
+    },
+    {
+      "id": "pig",
+      "name": "Unsaddled pig",
+      "native": { "kind": "character", "id": "pig", "state": { "saddle": "false" } },
+      "position": [20, 0, 0],
+      "rotation": [0, 0, 135]
+    },
+    {
+      "id": "chest",
+      "name": "Double Christmas chest",
+      "native": { "kind": "special_block", "id": "chest", "state": { "variant": "christmas_double" } },
+      "position": [-6, 1, 0],
+      "rotation": [0, 0, 155],
+      "scale": 0.82
+    },
+    {
+      "id": "sword",
+      "name": "Diamond sword",
+      "native": { "kind": "item", "id": "item/diamond_sword" },
+      "position": [-28, -3, 16],
+      "rotation": [0, -18, 0],
+      "scale": 1.26
+    },
+    {
+      "id": "log",
+      "name": "Vertical spruce log",
+      "native": { "kind": "block", "id": "minecraft:spruce_log" },
+      "position": [-44, 1, 0],
+      "rotation": [0, 0, 15]
+    }
+  ]
+}

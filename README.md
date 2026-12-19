@@ -1,3 +1,3 @@
-# Mine-imator Thumbnail
+# MIT pre-correction snapshot
 
-MIT uses direct project revisions and the native Mine-imator Extended rendering bridge. See [HANDOFF.md](HANDOFF.md) for the OpenCode handoff and [AGENTS.md](AGENTS.md) for engineering conventions.
+This tree preserves the installed Mine-imator Thumbnail skill immediately before the Claymore corrective cycle. Generated caches and external dependencies are excluded. For the current implementation, verification and OpenCode handoff, see the repository's main branch.

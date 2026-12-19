@@ -1,0 +1,18 @@
+{
+  "name": "Stepped polygon hillside",
+  "size": [960, 640],
+  "camera": {"position":[155,-300,202], "rotation":[28,0,-27], "fov":40},
+  "background": {"sky_clouds_show":false, "fog_show":false},
+  "environment": {
+    "seed": 37,
+    "palette": {
+      "grass":{"id":"minecraft:grass_block"}, "moss":{"id":"minecraft:moss_block"},
+      "dirt":{"id":"minecraft:dirt"}, "stone":{"id":"minecraft:stone"}
+    },
+    "operations": [
+      {"op":"fill", "footprint":{"polygon":[[-7,-5],[5,-5],[8,-1],[5,6],[-5,5],[-7,1]]}, "fromZ":-3,
+       "top":{"axis":"y","from":-1,"to":4,"run":2},
+       "layers":[{"material":{"grass":5,"moss":1},"depth":1},{"material":"dirt","depth":1},{"material":"stone"}]}
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "preflight": {
+    "subjects": [
+      {"id":"t15"},
+      {"id":"t138","allowCrop":true}
+    ]
+  },
+  "operations": [
+    {
+      "op": "orientWeapon",
+      "id": "t138",
+      "asset": "deserteagle",
+      "viewAim": {
+        "side": "left",
+        "slopeDegrees": 22.5,
+        "depthRatio": 1.7
+      }
+    },
+    {
+      "op": "texture",
+      "resource": "res_heart",
+      "asset": "minecraft/particle/damage"
+    },
+    {
+      "op": "blobShadow",
+      "id": "t15",
+      "shadow": "t146",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    },
+    {
+      "op": "blobShadow",
+      "id": "t66",
+      "shadow": "t147",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    },
+    {
+      "op": "blobShadow",
+      "id": "t90",
+      "shadow": "t148",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    },
+    {
+      "op": "blobShadow",
+      "id": "t99",
+      "shadow": "t149",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    },
+    {
+      "op": "blobShadow",
+      "id": "t109",
+      "shadow": "t150",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    },
+    {
+      "op": "blobShadow",
+      "id": "t117",
+      "shadow": "t151",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    },
+    {
+      "op": "blobShadow",
+      "id": "t128",
+      "shadow": "t152",
+      "radius": [
+        8,
+        4
+      ],
+      "opacity": 0.42,
+      "groundZ": 0
+    }
+  ]
+}

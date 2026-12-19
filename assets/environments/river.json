@@ -1,0 +1,25 @@
+{
+  "name": "River with opposing banks",
+  "size": [960, 640],
+  "camera": {"position":[142,-288,212], "rotation":[31,0,-26], "fov":40},
+  "background": {"sky_clouds_show":false, "fog_show":false},
+  "environment": {
+    "palette": {
+      "grass":{"id":"minecraft:grass_block"}, "dirt":{"id":"minecraft:dirt"}, "stone":{"id":"minecraft:stone"},
+      "sand":{"id":"minecraft:sand"}, "water":{"id":"minecraft:water","state":{"level":"0"},"support":false}
+    },
+    "operations": [
+      {"op":"fill", "footprint":{"rect":{"from":[-7,-6],"to":[7,6]}}, "fromZ":-4,"top":1,
+       "layers":[{"material":"grass","depth":1},{"material":"dirt","depth":1},{"material":"stone"}]},
+      {"op":"cut", "footprint":{"rect":{"from":[-3,-6],"to":[3,6]}}, "fromZ":-2,"toZ":1},
+      {"op":"fill", "footprint":{"rect":{"from":[-3,-6],"to":[3,6]}}, "fromZ":-3,"top":-2,
+       "layers":[{"material":"sand"}]},
+      {"op":"fill", "footprint":{"rect":{"from":[-2,-6],"to":[2,6]}}, "fromZ":-2,"top":-1,
+       "layers":[{"material":"water"}]},
+      {"op":"fill", "footprint":{"rect":{"from":[-3,-6],"to":[-2,6]}}, "fromZ":-2,"top":0,
+       "layers":[{"material":"sand"}]},
+      {"op":"fill", "footprint":{"rect":{"from":[2,-6],"to":[3,6]}}, "fromZ":-2,"top":0,
+       "layers":[{"material":"sand"}]}
+    ]
+  }
+}

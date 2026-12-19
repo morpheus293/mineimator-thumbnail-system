@@ -1,0 +1,23 @@
+{
+  "name": "Plains thumbnail",
+  "size": [1920, 1080],
+  "camera": { "position": [0, -108, 29], "rotation": [-1, 0, 0], "fov": 47.5 },
+  "world": {
+    "region": "world/region",
+    "from": [-120, 60, -64],
+    "to": [0, 95, 64],
+    "position": [-1032, -632, -80]
+  },
+  "objects": [
+    {
+      "native": { "kind": "character", "id": "pig", "state": { "saddle": "false" } },
+      "position": [18, 17, 0],
+      "rotation": [0, -8, -136],
+      "scale": 3.25,
+      "values": { "MIX_COLOR": "#ff1018", "MIX_PERCENT": 0.45 },
+      "pose": { "head": { "ROT_X": -4, "ROT_Z": -22 } }
+    },
+    { "native": { "kind": "texture", "id": "particle/heart" }, "position": [32, 17, 64], "scale": 1.05, "values": { "EMISSIVE": 0.55 } },
+    { "asset": "mod-prop", "position": [33, -37, 0], "rotation": [0, 0, -103], "length": 24 }
+  ]
+}

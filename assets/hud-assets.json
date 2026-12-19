@@ -1,0 +1,66 @@
+[
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/experience_bar_background"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/experience_bar_progress"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/food_empty"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/food_full"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/heart/container"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/heart/full"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/hotbar"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/hotbar_selection"
+  },
+  {
+    "kind": "texture",
+    "id": "font/ascii"
+  },
+  {
+    "kind": "texture",
+    "id": "item/diamond"
+  },
+  {
+    "kind": "texture",
+    "id": "item/diamond_pickaxe"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/armor_full"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/armor_empty"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/armor_half"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/heart/half"
+  },
+  {
+    "kind": "texture",
+    "id": "gui/sprites/hud/food_half"
+  }
+]

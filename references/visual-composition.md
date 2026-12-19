@@ -1,0 +1,18 @@
+# Visual composition and refinement
+
+## Observe and prioritize
+
+Write a compact plan with the story beat, focal order, intentional negative space and traits to carry over from each reference. For each subject or landmark that drives the composition, note its role, apparent asset and pose, dominant silhouette, and one or two visible anchors or extents. Estimate normalized coordinates with `[0,0]` at the upper left and `[1,1]` at the lower right. Record overlaps, depth order, projected facing, horizon or visible edge convergence, and which crops are deliberate. Note the light direction, lit and shadowed shapes, background value near the subject, and how fog or particles affect depth and attention. With a text brief, choose these targets explicitly. Use estimates at the precision the image supports.
+
+## Reconstruct and build
+
+1. Resolve likely assets with `assets-search` and use `assets-get` for exact selectors, body parts and provenance. Use the existing catalog or importer for required local mods. If a required asset is unavailable, preserve its functional silhouette or role with an identified substitute when the brief permits.
+2. Choose one plausible camera and scale from horizon, visible faces and foreshortening. Use the ground, known block/model dimensions, or relative depth as an explicit constraint. A single image leaves multiple valid camera, distance and scale solutions. Keep one of these fixed when adjusting another so the result is diagnosable. Preserve depth order and contact over exact coordinate guesses.
+3. Author a scene manifest with a camera, resolved models, poses, terrain and a few high-impact effect settings. For tightly constrained anchors, run `screen-query` on the saved draft or a camera-only build. Supply depth, a support plane, or a known camera-parallel span. Use its `at` as a root position for a matching pivot, or `cameraPosition` with `placeCamera` and a known model-local anchor when camera anchoring is intentional. Reproject selected landmarks or mesh bounds to verify size and alignment. Check real terrain support after a plane solution. [Spatial and screen queries](spatial.md)
+4. Set sunlight, ambient color, native shadows and fog through existing `background` and `render` settings. Use `build` for new scenes or structural changes. Use `revise` for named operations, or `patch` with verified native fields for camera FOV, pose, lighting or fog. Use native particle textures or supported sprites for visible effects. Keep the main cue readable where its contour meets the background. Run preflight on relevant landmarks, allowing only intended crop, then render through the warm bridge. [Scene inputs](inputs.md) · [Native edits](commands.md)
+
+## Review and correct
+
+At 320×180 for 16:9, check what you identify first, whether the action and faces or required text read, and whether important contours survive. Compare reference and render at a shared scale with `compare-render.ps1 -PanelWidth 320`. Use the image viewer at the same size for a brief-only job. At full size, check local light and shadow, contact, atmosphere, and clipping. Use `inspect-foreground.ps1 -Regions` for a suspect area.
+
+For each high-impact issue, record **image evidence → likely cause → scene ID or setting and exact change → expected visible effect**. Recheck projected position and size before rendering a geometric correction. Batch compatible edits, export to a new path and compare the two renders at the same size. Check that the correction preserves the brief's focal order and intended crops. Respect the refinement budget and report important remaining discrepancies.

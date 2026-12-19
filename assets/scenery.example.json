@@ -1,0 +1,14 @@
+{
+  "name": "Imported mixed-material steps",
+  "size": [780, 540],
+  "camera": { "position": [64, -140, 100], "rotation": [25, 0, -23], "fov": 37 },
+  "background": { "ground_show": false, "sky_clouds_show": false, "fog_show": false },
+  "objects": [
+    {
+      "id": "steps",
+      "name": "Imported steps",
+      "scenery": { "file": "scenery-steps.schematic", "randomize": false },
+      "position": [0, 0, 0]
+    }
+  ]
+}

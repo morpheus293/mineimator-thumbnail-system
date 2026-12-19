@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "project": "Pig Hearts Rebuild",
+  "render": "C:/Users/anonc/Documents/Codex/2026-12-09/thu/work/bridge-validation/Pig-Hearts-cold-render.png",
+  "width": 1920,
+  "height": 1080,
+  "sha256": "9e53f292e0b1e385ca97df8b6b89037665096b2eab5a7b84627a6cef3f311ff3",
+  "coldStartElapsedMs": 13007,
+  "warmElapsedMs": [
+    2405,
+    2560
+  ],
+  "guiInteractions": 0,
+  "watermark": "absent; visually inspected",
+  "sceneObservation": "Pale blob surfaces visible in source project; scene materials not changed by bridge installation",
+  "executableSha256": "531D9D7A682B8D86E57A5BF05BF7E93CE4BA5054A968FFD237B9B398E49246A3",
+  "mcpUnitTests": {
+    "passed": 15,
+    "failed": 0
+  }
+}

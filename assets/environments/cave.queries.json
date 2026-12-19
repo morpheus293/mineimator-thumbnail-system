@@ -1,0 +1,9 @@
+{
+  "queries": [
+    {"type":"bounds"},
+    {"type":"surface","at":[5,-47]},
+    {"type":"surface","at":[5,-47],"atOrBelow":32},
+    {"type":"occupancy","at":[5,-47,16]},
+    {"type":"occupancy","at":[55,-47,16]}
+  ]
+}

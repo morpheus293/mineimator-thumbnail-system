@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "id": "pig",
+      "type": "native",
+      "model": "minecraft/models/character/pig.mimodel",
+      "texture": "minecraft/textures/entity/pig/pig.png",
+      "omitShapeDescriptions": ["saddle"], "omitParts": ["saddle"]
+    },
+    {
+      "id": "steve-arm",
+      "type": "native",
+      "model": "minecraft/models/character/steve.mimodel",
+      "texture": "minecraft/textures/entity/player/wide/steve.png",
+      "part": "right_arm"
+    },
+    {
+      "id": "heart",
+      "type": "sprite",
+      "texture": "minecraft/textures/particle/heart.png"
+    },
+    {
+      "id": "mod-prop",
+      "type": "bedrock",
+      "archive": "local-mod.jar",
+      "geometry": "assets/example/geo/item/prop.geo.json",
+      "texture": "assets/example/textures/item/prop.png",
+      "omitBones": []
+    }
+  ]
+}
+

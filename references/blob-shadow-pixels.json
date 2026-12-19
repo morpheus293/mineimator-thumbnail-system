@@ -1,0 +1,32 @@
+{
+  "box": [
+    850,
+    640,
+    150,
+    35
+  ],
+  "tolerance": 2,
+  "results": [
+    {
+      "image": "work/blob-shadow-validation/isolated/opacity-02.png",
+      "darkenedPixels": 4910.0,
+      "lightenedPixels": 150.0,
+      "meanLuminanceDrop": 26.76712278095238,
+      "regionDarkeningPercent": 21.459992738096233
+    },
+    {
+      "image": "work/blob-shadow-validation/isolated/opacity-04.png",
+      "darkenedPixels": 5191.0,
+      "lightenedPixels": 11.0,
+      "meanLuminanceDrop": 49.899698476189606,
+      "regionDarkeningPercent": 40.00606175327296
+    },
+    {
+      "image": "work/blob-shadow-validation/isolated/opacity-065.png",
+      "darkenedPixels": 5250.0,
+      "lightenedPixels": 0.0,
+      "meanLuminanceDrop": 73.43438354285725,
+      "regionDarkeningPercent": 58.87451372538662
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "assets": {
+    "survey-post": {"type":"model","directory":".","model":"survey-post.mimodel","texture":"survey-post.png"}
+  }
+}

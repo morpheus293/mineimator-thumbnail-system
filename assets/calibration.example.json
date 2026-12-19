@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "assets": {
+    "mod-prop": {
+      "muzzleDirection": [0, -1, 0],
+      "upDirection": [0, 0, 1],
+      "gripAnchor": [0, 13, 4.5],
+      "correctiveRotation": [0, 0, 0]
+    },
+    "deserteagle": {
+      "muzzleDirection": [0, -1, 0],
+      "upDirection": [0, 0, 1],
+      "gripAnchor": [0, 10, 1.5],
+      "correctiveRotation": [0, 0, 0]
+    }
+  }
+}

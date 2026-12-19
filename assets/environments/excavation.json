@@ -1,0 +1,17 @@
+{
+  "name": "Deep layered excavation",
+  "size": [960, 640],
+  "camera": {"position": [146,-264,261], "rotation": [40,0,-29], "fov": 41},
+  "background": {"sky_clouds_show": false, "fog_show": false},
+  "environment": {
+    "palette": {
+      "grass":{"id":"minecraft:grass_block"}, "dirt":{"id":"minecraft:dirt"}, "stone":{"id":"minecraft:stone"}
+    },
+    "operations": [
+      {"op":"fill", "footprint":{"rect":{"from":[-7,-6],"to":[7,6]}}, "fromZ":-7, "top":1,
+       "layers":[{"material":"grass","depth":1},{"material":"dirt","depth":2},{"material":"stone"}]},
+      {"op":"cut", "footprint":{"polygon":[[-4,-4],[4,-4],[5,-1],[4,4],[-3,4],[-5,1]]}, "fromZ":-5,"toZ":1},
+      {"op":"cut", "footprint":{"rect":{"from":[-2,-6],"to":[2,-3]}}, "fromZ":-2,"toZ":1}
+    ]
+  }
+}

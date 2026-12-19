@@ -1,0 +1,13 @@
+{
+  "format": 9,
+  "name": "Survey post",
+  "texture": "survey-post.png",
+  "texture_size": [64,64],
+  "parts": [
+    {"name":"post","position":[0,0,0],"shapes":[
+      {"type":"block","from":[-3,4,-3],"to":[3,6,3],"uv":[0,0]},
+      {"type":"block","from":[-1,6,-1],"to":[1,20,1],"uv":[0,20]},
+      {"type":"block","from":[-4,19,-1],"to":[4,25,1],"uv":[0,42]}
+    ]}
+  ]
+}

@@ -1,0 +1,12 @@
+/assets/cache/
+/assets/registry.json.lock
+/node_modules/
+/work/
+/outputs/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+.env
+.env.*
+

@@ -1,0 +1,52 @@
+{
+  "tests": [
+    "Five real legacy scenes and all copied models/textures identical; five cache hits",
+    "Texture reassignment preserves model geometry and exact PNG bytes",
+    "Edited output invalidates cache",
+    "Native project no-op preserves every field",
+    "Camera and whole-model shadow edits",
+    "Cyclic parenting rejected before write",
+    "Preset generation",
+    "Fragmented TCP responses, exact render command order, PNG dimensions (fixture; not real renderer)"
+  ],
+  "beforeBuildMs": [
+    90.3473,
+    96.2536,
+    90.99890000000005,
+    87.14969999999994,
+    87.18139999999994
+  ],
+  "afterColdBuildMs": [
+    116.34450000000001,
+    145.33119999999997,
+    116.97360000000003,
+    115.73399999999992,
+    116.53710000000001
+  ],
+  "afterWarmBuildMs": [
+    76.3922,
+    95.65700000000004,
+    83.16020000000003,
+    85.45280000000002,
+    84.8612999999998
+  ],
+  "medianMs": {
+    "before": 90.3473,
+    "afterCold": 116.53710000000001,
+    "afterWarm": 84.8612999999998
+  },
+  "toolCalls": {
+    "oldBuild": 1,
+    "newBuild": 1,
+    "newPatch": 1,
+    "newBridgeRender": 1,
+    "bridgeRequests": 4,
+    "guiCallsForBuild": 0
+  },
+  "visualQuality": {
+    "generatedProjectAndAssets": "identical to original builder",
+    "freshRenderComparison": "not measured: native bridge unavailable",
+    "existingRender": "outputs/Pig Hearts Rebuilt.png"
+  },
+  "tokenUsage": "Not instrumented; no numerical token saving claimed"
+}

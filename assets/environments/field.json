@@ -1,0 +1,18 @@
+{
+  "name": "Flat grass field",
+  "size": [960, 640],
+  "camera": {"position": [153,-283,198], "rotation": [29,0,-28], "fov": 42},
+  "background": {"sky_clouds_show": false, "fog_show": false},
+  "environment": {
+    "seed": "field-check",
+    "palette": {"grass":{"id":"minecraft:grass_block"}, "dirt":{"id":"minecraft:dirt"}},
+    "operations": [
+      {"op":"fill", "footprint":{"rect":{"from":[-7,-5],"to":[7,5]}}, "fromZ":-3, "top":0,
+       "layers":[{"material":"grass","depth":1},{"material":"dirt"}]}
+    ],
+    "scatter": [
+      {"object":{"native":{"kind":"block","id":"minecraft:oak_sapling"},"name":"Oak sapling"},
+       "footprint":{"rect":{"from":[-6,-4],"to":[6,4]}}, "count":6, "materials":["grass"], "minSpacing":2}
+    ]
+  }
+}

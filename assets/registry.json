@@ -1,0 +1,1272 @@
+{
+  "schema": 1,
+  "assets": {
+    "pig": {
+      "id": "pig",
+      "type": "model",
+      "tags": [
+        "vanilla",
+        "minecraft",
+        "pig"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\vanilla-pig.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\vanilla-pig.mimodel"
+      },
+      "dimensions": [
+        64,
+        32
+      ],
+      "files": {
+        "texture": {
+          "name": "vanilla-pig.png",
+          "sha256": "8dd8df187e9f0014d39fa1eddd7f96e1dcefdb88c9d019d4b16c3fefe8603305"
+        },
+        "model": {
+          "name": "vanilla-pig.mimodel",
+          "sha256": "bff6dcc11cb3615e103825f1b7546dbbe5f510411a9e44c8df64912a9ccbd58a"
+        }
+      },
+      "directory": "assets/cache/67d3e5a2ecc4b22d4ff2a55076f208d6e759a5dfa4c71d3e261cc32b3953e2fb"
+    },
+    "steve-arm": {
+      "id": "steve-arm",
+      "type": "model",
+      "tags": [
+        "vanilla",
+        "minecraft",
+        "steve-arm"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\vanilla-steve.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\steve-arm.mimodel"
+      },
+      "dimensions": [
+        64,
+        64
+      ],
+      "files": {
+        "texture": {
+          "name": "vanilla-steve.png",
+          "sha256": "d876e0c88f4b3de71040966ed94a614f315b888592b520b993399fd2738418d0"
+        },
+        "model": {
+          "name": "steve-arm.mimodel",
+          "sha256": "f68015fcd198a67d0de529c61609aec903e2d4c1b527a66b393ed156ed755436"
+        }
+      },
+      "directory": "assets/cache/709e5e36034612d1fdab53e1be8ac696cd280c2d1f5181f15357d04195553ed8"
+    },
+    "heart": {
+      "id": "heart",
+      "type": "texture",
+      "tags": [
+        "vanilla",
+        "minecraft",
+        "heart"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\vanilla-heart.png"
+      },
+      "dimensions": [
+        8,
+        8
+      ],
+      "files": {
+        "texture": {
+          "name": "vanilla-heart.png",
+          "sha256": "351e76662421bfd9285429847568b93046cd26100acc3f53550c663234bbde7b"
+        }
+      },
+      "directory": "assets/cache/4f273dd375e6f958ecc1fc73354ce10ef4fd32c44dfc5001259b548e2b468e0a"
+    },
+    "mineops-m1911": {
+      "id": "mineops-m1911",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "mineops-m1911",
+        "mineops"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\mineops-m1911-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\mineops-m1911.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -0.6663753050027954,
+            0.824199978189247
+          ],
+          [
+            -0.9357479885309599,
+            6.23213185008297
+          ],
+          [
+            -6.73582,
+            4.692755368522917
+          ]
+        ],
+        "shapeCount": 293,
+        "forward": -1,
+        "length": 11.428575368522917
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "mineops-m1911-uv.png",
+          "sha256": "7f5cd63304a2e9eb78da39d4a873f762d9d55c374e2cf63b7083b5125aaef8b6"
+        },
+        "model": {
+          "name": "mineops-m1911.mimodel",
+          "sha256": "01283b08c89a1d1ae5597260fcd83f973e0e2d4ffd48a504199222804058ded0"
+        }
+      },
+      "directory": "assets/cache/f4af8cff9b4694ccbc717d562265241e5f2ea65b13408e35bada66399e6c56e6"
+    },
+    "p320": {
+      "id": "p320",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "p320",
+        "tacz"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\p320-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\p320.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -0.8396012715255978,
+            0.8396012715255979
+          ],
+          [
+            3.609379999999999,
+            10.28125
+          ],
+          [
+            -4.4399999999999995,
+            5.2525
+          ]
+        ],
+        "shapeCount": 309,
+        "forward": -1,
+        "length": 9.692499999999999
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "p320-uv.png",
+          "sha256": "8a3ea7b1416782bedf67c6df6fc1c81514f39e03f247dbb12fd9ac1616e9a8f5"
+        },
+        "model": {
+          "name": "p320.mimodel",
+          "sha256": "7890462f2dc84cbf8fd1439bf827e5ddbf37d20e327b37bfe01d6887b76c1180"
+        }
+      },
+      "directory": "assets/cache/42b7376c09cfb90924c68a28d52c27d6b03b29a01225f4c1701f049131c8cc68"
+    },
+    "deserteagle": {
+      "id": "deserteagle",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "deserteagle",
+        "pointblank"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\deserteagle-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\deserteagle.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -2.611173836191706,
+            2.613351373721952
+          ],
+          [
+            5.15,
+            24.875
+          ],
+          [
+            -24.203,
+            10.176351928058027
+          ]
+        ],
+        "shapeCount": 146,
+        "forward": -1,
+        "length": 34.37935192805803
+      },
+      "calibration": {
+        "muzzleDirection": [
+          0,
+          -1,
+          0
+        ],
+        "upDirection": [
+          0,
+          0,
+          1
+        ],
+        "gripAnchor": [
+          0,
+          10,
+          1.5
+        ],
+        "correctiveRotation": [
+          0,
+          0,
+          0
+        ],
+        "barrelAnchor": [
+          0,
+          10,
+          17.5
+        ]
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "deserteagle-uv.png",
+          "sha256": "1c29095c20686a9343f63621b2e9df96d4492061173abe58b8fac43f894798eb"
+        },
+        "model": {
+          "name": "deserteagle.mimodel",
+          "sha256": "522dbeb7cee92ac2b950633e3e6b91380d920013fbd2986a3a091adf896b53c8"
+        }
+      },
+      "directory": "assets/cache/8e9e91a0aaeb621ac4232e8a2a1e3754d28850b7c98e05901c539215423823cb"
+    },
+    "glock17": {
+      "id": "glock17",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "glock17",
+        "pointblank"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\glock17-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\glock17.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -2.044625792013426,
+            2.0446257920134263
+          ],
+          [
+            4.5,
+            24.426000000000002
+          ],
+          [
+            -19.501683546308676,
+            9.693909677593162
+          ]
+        ],
+        "shapeCount": 84,
+        "forward": -1,
+        "length": 29.195593223901838
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "glock17-uv.png",
+          "sha256": "f410bb311b6fd04750794fe1dd5c795485d3f692003305eb79be59561a3049f6"
+        },
+        "model": {
+          "name": "glock17.mimodel",
+          "sha256": "071985e1c36aa8329eb9f94cb9de70d5fe9a93e85f6dc0c91c362684d67ab123"
+        }
+      },
+      "directory": "assets/cache/6949d342f88c0b3c43a638df2e1d7cce61e535162b9a9632d52ea2acfb812c63"
+    },
+    "m1911a1": {
+      "id": "m1911a1",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "m1911a1",
+        "pointblank"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\m1911a1-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\m1911a1.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -2.3512064732740057,
+            2.3512064732740057
+          ],
+          [
+            4.279181194838646,
+            24.175
+          ],
+          [
+            -21.325,
+            9.77316824641871
+          ]
+        ],
+        "shapeCount": 102,
+        "forward": -1,
+        "length": 31.09816824641871
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "m1911a1-uv.png",
+          "sha256": "e054097c0ce310d6b82cccc8455e408617acde5c78e312e3080df02e1b4d8131"
+        },
+        "model": {
+          "name": "m1911a1.mimodel",
+          "sha256": "29aee5b07204cae349742cd62d6e3b9e8f477f45fad92f37509faa3c0a81944a"
+        }
+      },
+      "directory": "assets/cache/791d52a59b380384b3f8b8b58e9a9fe9e24735277e5fe5cbf4eeff555fe5e372"
+    },
+    "m9": {
+      "id": "m9",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "m9",
+        "pointblank"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\m9-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\m9.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -2.281668382359646,
+            2.281032989050548
+          ],
+          [
+            5.4,
+            23.773000000000003
+          ],
+          [
+            -19.925,
+            8.319431644323366
+          ]
+        ],
+        "shapeCount": 137,
+        "forward": -1,
+        "length": 28.244431644323367
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "m9-uv.png",
+          "sha256": "e406785d14f745a758b162fc66863bd673454f4ba1c528d3b6c4d05e09348f2b"
+        },
+        "model": {
+          "name": "m9.mimodel",
+          "sha256": "d50e07ba0704b9d502b7ea9fffbed5c0952e3720eadb47ec8bcff8dbd895d073"
+        }
+      },
+      "directory": "assets/cache/4043876902e97de6d90214d90c1ffbc4f444a7f685ab3a2a7e68c66a92dfaf0c"
+    },
+    "usp45": {
+      "id": "usp45",
+      "type": "model",
+      "tags": [
+        "weapon",
+        "gun",
+        "usp45",
+        "pointblank"
+      ],
+      "provenance": {
+        "texture": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\usp45-uv.png",
+        "model": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\outputs\\Pig Hearts Rebuild\\usp45.mimodel"
+      },
+      "metadata": {
+        "bounds": [
+          [
+            -2.22291867512974,
+            2.4835682171404523
+          ],
+          [
+            4.675000000000001,
+            24.2
+          ],
+          [
+            -19.925,
+            9.830026664696575
+          ]
+        ],
+        "shapeCount": 146,
+        "forward": -1,
+        "length": 29.755026664696576
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "files": {
+        "texture": {
+          "name": "usp45-uv.png",
+          "sha256": "390c50ce32d2da5c64eb616f2d75cf7dc3d2f0a27be94ad61d29465b8feffd75"
+        },
+        "model": {
+          "name": "usp45.mimodel",
+          "sha256": "e839bb10bff32dc38ce42264a32041477f106d7099b5828c28626dcb25c7592e"
+        }
+      },
+      "directory": "assets/cache/29768335cfdabe60df3474700607ad5382ca585ce7e2c6525dfa1ae9cf8a429e"
+    },
+    "minecraft/particle/heart": {
+      "id": "minecraft/particle/heart",
+      "type": "texture",
+      "tags": [
+        "vanilla",
+        "minecraft",
+        "particle",
+        "heart"
+      ],
+      "provenance": {
+        "archive": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\Mine-imator-extended\\install\\Mine-imator\\Data\\Minecraft\\1.20.2.zip",
+        "entry": "assets/minecraft/textures/particle/heart.png",
+        "authentic": true
+      },
+      "dimensions": [
+        8,
+        8
+      ],
+      "files": {
+        "texture": {
+          "name": "heart.png",
+          "sha256": "351e76662421bfd9285429847568b93046cd26100acc3f53550c663234bbde7b"
+        }
+      },
+      "directory": "assets/cache/d05d9e962496177bc87db9fd4e0831561cf2ca70de3758208f992349c06074d2"
+    },
+    "minecraft/particle/damage": {
+      "id": "minecraft/particle/damage",
+      "type": "texture",
+      "tags": [
+        "vanilla",
+        "minecraft",
+        "particle",
+        "damage"
+      ],
+      "provenance": {
+        "archive": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\Mine-imator-extended\\install\\Mine-imator\\Data\\Minecraft\\1.20.2.zip",
+        "entry": "assets/minecraft/textures/particle/damage.png",
+        "authentic": true
+      },
+      "dimensions": [
+        8,
+        8
+      ],
+      "files": {
+        "texture": {
+          "name": "damage.png",
+          "sha256": "b90f5b80b15144c2ccae58164635cca4dff02e2486df4d828081857fd0cc0157"
+        }
+      },
+      "directory": "assets/cache/b0144e2e5ec3a0dd9ca9993cfb4444bb7f9293b5d0c5f5daa3a82c6a5cb52ee2"
+    },
+    "material/blob-shadow": {
+      "id": "material/blob-shadow",
+      "type": "texture",
+      "tags": [
+        "material",
+        "shadow",
+        "validated",
+        "black"
+      ],
+      "provenance": {
+        "generator": "shadow-texture.mjs",
+        "validated": "grass render 2026-12-10"
+      },
+      "dimensions": [
+        128,
+        128
+      ],
+      "files": {
+        "texture": {
+          "name": "blob-mask.png",
+          "sha256": "9eb27b0f120b27b8d18905e5f1619e14bfad659a7767f470a179fd9cd54bf6d2"
+        }
+      },
+      "directory": "assets/cache/564b22dac120be43d469622a968c7b048d1f46ead98f402ac1fa9bb7007d662d"
+    },
+    "efn-murasama-drawn": {
+      "id": "efn-murasama-drawn",
+      "type": "mesh",
+      "variant": "drawn",
+      "tags": [
+        "epic-fight",
+        "mesh",
+        "efn:hf_murasama",
+        "drawn"
+      ],
+      "provenance": {
+        "item": "efn:hf_murasama",
+        "variant": "drawn",
+        "adapter": "nightfall-item-murasama-v1",
+        "writer": "extended-2.0.2-win-format2-v1",
+        "binding": {
+          "entry": "assets/efn/item_skins/hf_murasama.json",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "d46ff50b7f83fcaf97814ba2aca879ddbc7a586f171e2ae267dd30866cef5765",
+          "shadowed": []
+        },
+        "mesh": {
+          "entry": "assets/efn/animmodels/weapon/hf_murasama.json",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "add154e05dace01a1be5c341171e1a7ca01c8d81b7276792632140df6b25b1a0",
+          "shadowed": []
+        },
+        "texture": {
+          "entry": "assets/efn/textures/item/weapon/hf_murasama.png",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab",
+          "shadowed": []
+        }
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-0a3a2f3116e8e979250a27963e40ad4586febad335af7106789cd5b117f84218.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-0a3a2f3116e8e979250a27963e40ad4586febad335af7106789cd5b117f84218.blocks.meshcache",
+          "sha256": "c0d219a51713ec411956d5835487f88a3c98b4a152a5be05e63fafde368fa0a2"
+        },
+        "metadata": {
+          "name": "_mesh-0a3a2f3116e8e979250a27963e40ad4586febad335af7106789cd5b117f84218.blocks.json",
+          "sha256": "0a3a2f3116e8e979250a27963e40ad4586febad335af7106789cd5b117f84218"
+        },
+        "texture": {
+          "name": "_meshtex-17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab.png",
+          "sha256": "17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -7.12376,
+            -4.212400000000001,
+            -29.970576
+          ],
+          "max": [
+            7.56456,
+            4.709599999999998,
+            35.352576
+          ]
+        }
+      },
+      "dimensions": [
+        256,
+        256
+      ],
+      "directory": "assets/cache/8ef63b2fcc29eb17dabea6fdefb15ffe4b38fccba61be71fbe1192c3da3831b0"
+    },
+    "efn-murasama-sheathed": {
+      "id": "efn-murasama-sheathed",
+      "type": "mesh",
+      "variant": "sheathed",
+      "tags": [
+        "epic-fight",
+        "mesh",
+        "efn:hf_murasama",
+        "sheathed"
+      ],
+      "provenance": {
+        "item": "efn:hf_murasama",
+        "variant": "sheathed",
+        "adapter": "nightfall-item-murasama-v1",
+        "writer": "extended-2.0.2-win-format2-v1",
+        "binding": {
+          "entry": "assets/efn/item_skins/hf_murasama.json",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "d46ff50b7f83fcaf97814ba2aca879ddbc7a586f171e2ae267dd30866cef5765",
+          "shadowed": []
+        },
+        "mesh": {
+          "entry": "assets/efn/animmodels/weapon/hf_murasama_sheath.json",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "ce90baca45140de71e46baf8cb1a0727d937b6a29d4a4cd5e60cb116ccfea449",
+          "shadowed": []
+        },
+        "texture": {
+          "entry": "assets/efn/textures/item/weapon/hf_murasama.png",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab",
+          "shadowed": []
+        }
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-81fdb31dad0be8f8bd2c269df0c37f4d4986ed612c48ca18f205134ca64f62d4.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-81fdb31dad0be8f8bd2c269df0c37f4d4986ed612c48ca18f205134ca64f62d4.blocks.meshcache",
+          "sha256": "1a4bf18d86eab5a0f0914176ff348264bf43b92bef2b76008e42cb5932e14642"
+        },
+        "metadata": {
+          "name": "_mesh-81fdb31dad0be8f8bd2c269df0c37f4d4986ed612c48ca18f205134ca64f62d4.blocks.json",
+          "sha256": "81fdb31dad0be8f8bd2c269df0c37f4d4986ed612c48ca18f205134ca64f62d4"
+        },
+        "texture": {
+          "name": "_meshtex-17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab.png",
+          "sha256": "17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -7.451536,
+            -4.240448000000001,
+            -29.834208
+          ],
+          "max": [
+            -4.28752,
+            2.4745599999999985,
+            12.493376
+          ]
+        }
+      },
+      "dimensions": [
+        256,
+        256
+      ],
+      "directory": "assets/cache/1936cef24d3f52f49596b5d52b45ec944fec19c805abd2bcda389d9d55f34aab"
+    },
+    "efn-murasama-blade": {
+      "id": "efn-murasama-blade",
+      "type": "mesh",
+      "variant": "drawn",
+      "tags": [
+        "epic-fight",
+        "mesh",
+        "efn:hf_murasama",
+        "drawn"
+      ],
+      "provenance": {
+        "item": "efn:hf_murasama",
+        "variant": "drawn",
+        "component": "blade",
+        "adapter": "nightfall-item-murasama-v1",
+        "writer": "extended-2.0.2-win-format2-v1",
+        "binding": {
+          "entry": "assets/efn/item_skins/hf_murasama.json",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "d46ff50b7f83fcaf97814ba2aca879ddbc7a586f171e2ae267dd30866cef5765",
+          "shadowed": []
+        },
+        "mesh": {
+          "entry": "assets/efn/animmodels/weapon/hf_murasama.json",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "add154e05dace01a1be5c341171e1a7ca01c8d81b7276792632140df6b25b1a0",
+          "shadowed": []
+        },
+        "texture": {
+          "entry": "assets/efn/textures/item/weapon/hf_murasama.png",
+          "archiveSha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818",
+          "sha256": "17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab",
+          "shadowed": []
+        }
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-7c19a61e9c7ddc33a860783cc52ff89ea579be9424ce0e883974214549053a7e.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-7c19a61e9c7ddc33a860783cc52ff89ea579be9424ce0e883974214549053a7e.blocks.meshcache",
+          "sha256": "e3275853b408052b15a93864e0ad3d6c3eec7a8de72bb549dd8ca9d5491dbb88"
+        },
+        "metadata": {
+          "name": "_mesh-7c19a61e9c7ddc33a860783cc52ff89ea579be9424ce0e883974214549053a7e.blocks.json",
+          "sha256": "7c19a61e9c7ddc33a860783cc52ff89ea579be9424ce0e883974214549053a7e"
+        },
+        "texture": {
+          "name": "_meshtex-17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab.png",
+          "sha256": "17210ead63970e9667b5659e5da04900d4e3cb0ad5d96c3ae08d0469dfffb7ab"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            4.393184,
+            -1.1784800000000004,
+            -6.457584
+          ],
+          "max": [
+            7.56456,
+            4.709599999999998,
+            35.352576
+          ]
+        }
+      },
+      "dimensions": [
+        256,
+        256
+      ],
+      "directory": "assets/cache/b88d72e679f61702c191eefd499905b9ceffa1d69cc437cca05eaf385e9616cc"
+    },
+    "pointblank-glock17-static": {
+      "id": "pointblank-glock17-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "pointblank",
+        "glock17",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-glock17-v1",
+        "active": [
+          "gun",
+          "slide",
+          "glowy",
+          "magazine",
+          "bullet"
+        ],
+        "json": "b712bd2afb3464dbf437f84d38025735da258ac0e6481bcc1616f078e86a11e3",
+        "texture": "12750308f1cf67e663eace8ad7c6320c51e1f08fa702091d5fd4d15ca7bc5ac5",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-ef12a50516906509aca06af26413a4593dcd971d817965646c7edbfd4fec41c6.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-ef12a50516906509aca06af26413a4593dcd971d817965646c7edbfd4fec41c6.blocks.meshcache",
+          "sha256": "4d06fb5585f7b4884e7f2dabe41eb901211d16ad4832f8ec527d16ac8d5b079c"
+        },
+        "metadata": {
+          "name": "_mesh-ef12a50516906509aca06af26413a4593dcd971d817965646c7edbfd4fec41c6.blocks.json",
+          "sha256": "ef12a50516906509aca06af26413a4593dcd971d817965646c7edbfd4fec41c6"
+        },
+        "texture": {
+          "name": "_meshtex-12750308f1cf67e663eace8ad7c6320c51e1f08fa702091d5fd4d15ca7bc5ac5.png",
+          "sha256": "12750308f1cf67e663eace8ad7c6320c51e1f08fa702091d5fd4d15ca7bc5ac5"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -2.0446257920134263,
+            -14.597796611950917,
+            0
+          ],
+          "max": [
+            2.0446257920134263,
+            14.597796611950915,
+            19.926000000000002
+          ]
+        }
+      },
+      "dimensions": [
+        130,
+        130
+      ],
+      "directory": "assets/cache/a2ef90cb6bc73411e0be7a0984773f27d659a4efaffc5770b6897a7dbf51748c"
+    },
+    "mineops-m1911-static": {
+      "id": "mineops-m1911-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "mineops",
+        "mineops-m1911",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-guns-v2",
+        "active": [
+          "bullet",
+          "bullet_in_mag",
+          "mag_standard",
+          "m2",
+          "bone140",
+          "bone139",
+          "bone138",
+          "bone137",
+          "bone136",
+          "bone135",
+          "bone134",
+          "bone133",
+          "bone132",
+          "bone131",
+          "hexadecagon6",
+          "bone2",
+          "slide2",
+          "bone89",
+          "bone88",
+          "bone87",
+          "bone86",
+          "bone84",
+          "bone83",
+          "bone81",
+          "bone80",
+          "bone79",
+          "bone78",
+          "bone77",
+          "bone76",
+          "bone75",
+          "bone74",
+          "bone73",
+          "bone72",
+          "bolt2"
+        ],
+        "json": "c75018a952d9085540ad331adb9fda265ec0d506641f79ed9ff3c3af6e9904a5",
+        "texture": "df79f1ae50a83206a073031931e8fcce02a61f886a44594a6da2d090126df54f",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-7111357d78cd4c38ec148c58d7fd3a79245afaa4f8b00310937c4a977a27e53b.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-7111357d78cd4c38ec148c58d7fd3a79245afaa4f8b00310937c4a977a27e53b.blocks.meshcache",
+          "sha256": "0e123319de63d76b52d7d598285b404cf5432b42912b6af206ab5e1e78e5ca90"
+        },
+        "metadata": {
+          "name": "_mesh-7111357d78cd4c38ec148c58d7fd3a79245afaa4f8b00310937c4a977a27e53b.blocks.json",
+          "sha256": "7111357d78cd4c38ec148c58d7fd3a79245afaa4f8b00310937c4a977a27e53b"
+        },
+        "texture": {
+          "name": "_meshtex-df79f1ae50a83206a073031931e8fcce02a61f886a44594a6da2d090126df54f.png",
+          "sha256": "df79f1ae50a83206a073031931e8fcce02a61f886a44594a6da2d090126df54f"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -0.7452876415960212,
+            -5.714287684261459,
+            0
+          ],
+          "max": [
+            0.7452876415960212,
+            5.7142876842614605,
+            7.1678798386139295
+          ]
+        }
+      },
+      "dimensions": [
+        256,
+        256
+      ],
+      "directory": "assets/cache/d994fb151caa5cf85546d6236ce565b086fef9d2a5615548eef467d4b73c86f0"
+    },
+    "tacz-p320-static": {
+      "id": "tacz-p320-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "tacz",
+        "p320",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-guns-v2",
+        "active": [
+          "lower",
+          "mag_release",
+          "slide_release",
+          "decos",
+          "trigger",
+          "octagon",
+          "slide",
+          "bone11",
+          "bone2",
+          "sight_illuminated",
+          "fore_sight",
+          "bullet_in_barrel",
+          "barrel",
+          "mag_standard",
+          "bullet_in_mag",
+          "bullet"
+        ],
+        "json": "122e262d3a14684a34c57de96a503e5496ffc2d910e0995711692de80f8c910b",
+        "texture": "56be43da532a181de322f27c8d2324b61f8fb65cc0b073138e17fe598d8d81a5",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-5ee7e41f1ba96f898f2175ee56b9819270bcd7d1d7680a034be35df8c4bb2088.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-5ee7e41f1ba96f898f2175ee56b9819270bcd7d1d7680a034be35df8c4bb2088.blocks.meshcache",
+          "sha256": "26d43b3c7044bdaa65be2dae3d320b6e843bc7aa1b8601b8d84fd95a3c750683"
+        },
+        "metadata": {
+          "name": "_mesh-5ee7e41f1ba96f898f2175ee56b9819270bcd7d1d7680a034be35df8c4bb2088.blocks.json",
+          "sha256": "5ee7e41f1ba96f898f2175ee56b9819270bcd7d1d7680a034be35df8c4bb2088"
+        },
+        "texture": {
+          "name": "_meshtex-56be43da532a181de322f27c8d2324b61f8fb65cc0b073138e17fe598d8d81a5.png",
+          "sha256": "56be43da532a181de322f27c8d2324b61f8fb65cc0b073138e17fe598d8d81a5"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -0.8396012715255978,
+            -4.8462499999999995,
+            0
+          ],
+          "max": [
+            0.8396012715255978,
+            4.846250000000001,
+            6.67187
+          ]
+        }
+      },
+      "dimensions": [
+        512,
+        512
+      ],
+      "directory": "assets/cache/f969e9868cff6b55923a089090873f56fc5d8b8890f7ec77b889c9dbf07591e1"
+    },
+    "pointblank-m1911a1-static": {
+      "id": "pointblank-m1911a1-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "pointblank",
+        "m1911a1",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-guns-v2",
+        "active": [
+          "gun",
+          "hammer",
+          "slide",
+          "sightmount",
+          "magazine",
+          "bullet"
+        ],
+        "json": "9f13f5914f8b07b7ce56013af07ea70791e25eba8efa26a65d5c65d8c9348b73",
+        "texture": "ef6cb0115727c8ddfd3ce41c9118448b0db86b29b98f4c7bdf7b5413c3046195",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-c5d4200289e9b1344a38b6dac63330121a2efdd974d8c04b52f59560b054c676.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-c5d4200289e9b1344a38b6dac63330121a2efdd974d8c04b52f59560b054c676.blocks.meshcache",
+          "sha256": "21e944b64813b1bc6822861e0814404a165816efb7a96e92cf3539980545b0e6"
+        },
+        "metadata": {
+          "name": "_mesh-c5d4200289e9b1344a38b6dac63330121a2efdd974d8c04b52f59560b054c676.blocks.json",
+          "sha256": "c5d4200289e9b1344a38b6dac63330121a2efdd974d8c04b52f59560b054c676"
+        },
+        "texture": {
+          "name": "_meshtex-ef6cb0115727c8ddfd3ce41c9118448b0db86b29b98f4c7bdf7b5413c3046195.png",
+          "sha256": "ef6cb0115727c8ddfd3ce41c9118448b0db86b29b98f4c7bdf7b5413c3046195"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -2.3512064732740057,
+            -15.549084123209354,
+            0
+          ],
+          "max": [
+            2.3512064732740057,
+            15.549084123209354,
+            19.895818805161355
+          ]
+        }
+      },
+      "dimensions": [
+        120,
+        120
+      ],
+      "directory": "assets/cache/fc64eac0fac888a183f96e244794f8187dfe95444f0862c93974ee3569ae488b"
+    },
+    "pointblank-m9-static": {
+      "id": "pointblank-m9-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "pointblank",
+        "m9",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-guns-v2",
+        "active": [
+          "gun",
+          "slide",
+          "glowy",
+          "sightmount",
+          "hammer",
+          "magazine",
+          "bullet"
+        ],
+        "json": "966e4a38ef2392d9b990fa98f8c20b8895ced69babe8185b83668064a954dc2b",
+        "texture": "2c699a852c190e68e5bf07503db34ce5ec85ed98d2788ee72fd09c67d93b4be4",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-095e73eff4024974dd44ac2e78c14fe4836064f903816c10efacb36cdd19168a.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-095e73eff4024974dd44ac2e78c14fe4836064f903816c10efacb36cdd19168a.blocks.meshcache",
+          "sha256": "055cdd0462a83cf25aa752c49a9dbdb7c7f037fe8c2b13f9188319d78b20bf80"
+        },
+        "metadata": {
+          "name": "_mesh-095e73eff4024974dd44ac2e78c14fe4836064f903816c10efacb36cdd19168a.blocks.json",
+          "sha256": "095e73eff4024974dd44ac2e78c14fe4836064f903816c10efacb36cdd19168a"
+        },
+        "texture": {
+          "name": "_meshtex-2c699a852c190e68e5bf07503db34ce5ec85ed98d2788ee72fd09c67d93b4be4.png",
+          "sha256": "2c699a852c190e68e5bf07503db34ce5ec85ed98d2788ee72fd09c67d93b4be4"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -2.281350685705097,
+            -14.122215822161683,
+            0
+          ],
+          "max": [
+            2.281350685705097,
+            14.122215822161682,
+            18.373000000000005
+          ]
+        }
+      },
+      "dimensions": [
+        128,
+        128
+      ],
+      "directory": "assets/cache/e2d902cacdfb4f3d44679b88dab07ef51b3e2f2ab9e34cd28e4bdf56431ea8aa"
+    },
+    "pointblank-usp45-static": {
+      "id": "pointblank-usp45-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "pointblank",
+        "usp45",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-guns-v2",
+        "active": [
+          "gun",
+          "hammer",
+          "slide",
+          "glowy",
+          "sightmount",
+          "magazine",
+          "shell",
+          "bullet"
+        ],
+        "json": "668ebc5f93417bd1687dd23888c2116848e6afc8a8ccf94ed8411dd4fe5b02c0",
+        "texture": "dd2fd360c7abe0aa1bd950f9b07605499974967290f4d50c2f88424a1dd3920b",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-f48527794d43be246dc98f1ab418bba61657e8b1a8cb9b04827d090208d38a97.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-f48527794d43be246dc98f1ab418bba61657e8b1a8cb9b04827d090208d38a97.blocks.meshcache",
+          "sha256": "627ef62f08f752df826944680ea20aa755dfc3389339e331c6fd3691a6fb7868"
+        },
+        "metadata": {
+          "name": "_mesh-f48527794d43be246dc98f1ab418bba61657e8b1a8cb9b04827d090208d38a97.blocks.json",
+          "sha256": "f48527794d43be246dc98f1ab418bba61657e8b1a8cb9b04827d090208d38a97"
+        },
+        "texture": {
+          "name": "_meshtex-dd2fd360c7abe0aa1bd950f9b07605499974967290f4d50c2f88424a1dd3920b.png",
+          "sha256": "dd2fd360c7abe0aa1bd950f9b07605499974967290f4d50c2f88424a1dd3920b"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -2.3532434461350964,
+            -14.877513332348288,
+            0
+          ],
+          "max": [
+            2.3532434461350964,
+            14.87751333234829,
+            19.525
+          ]
+        }
+      },
+      "dimensions": [
+        200,
+        200
+      ],
+      "directory": "assets/cache/af102745a552babbd825a069f16d8632b2522874fec5b1baafad27556b29f63a"
+    },
+    "pointblank-deserteagle-static": {
+      "id": "pointblank-deserteagle-static",
+      "type": "mesh",
+      "variant": "static",
+      "tags": [
+        "mesh",
+        "pointblank",
+        "deserteagle",
+        "bedrock"
+      ],
+      "provenance": {
+        "adapter": "bedrock-guns-v2",
+        "active": [
+          "gun",
+          "hammer",
+          "slide",
+          "magazine",
+          "bullet"
+        ],
+        "json": "f02ea06343fd334af4119682d576d226700b49dd517549033742dde3dc6d4dbc",
+        "texture": "25710c57b371c7a5eda5f7a8dc5852638884adb57ef6c741e02846c87305ed1e",
+        "writer": "extended-2.0.2-win-format2-v1"
+      },
+      "files": {
+        "carrier": {
+          "name": "_mesh-f8e2660dc0e463a458d176f2803dae7b77c8a17416d289de9c90df7e02ffc626.blocks",
+          "sha256": "1c777a51376481fc6daa9e06524e578858b61545f58080885c9ecde695473fd0"
+        },
+        "cache": {
+          "name": "_mesh-f8e2660dc0e463a458d176f2803dae7b77c8a17416d289de9c90df7e02ffc626.blocks.meshcache",
+          "sha256": "add847f7430e60611a555b4d0e192aa70414112a0bc1739628c2657a656bb399"
+        },
+        "metadata": {
+          "name": "_mesh-f8e2660dc0e463a458d176f2803dae7b77c8a17416d289de9c90df7e02ffc626.blocks.json",
+          "sha256": "f8e2660dc0e463a458d176f2803dae7b77c8a17416d289de9c90df7e02ffc626"
+        },
+        "texture": {
+          "name": "_meshtex-25710c57b371c7a5eda5f7a8dc5852638884adb57ef6c741e02846c87305ed1e.png",
+          "sha256": "25710c57b371c7a5eda5f7a8dc5852638884adb57ef6c741e02846c87305ed1e"
+        }
+      },
+      "metadata": {
+        "bounds": {
+          "min": [
+            -2.612262604956829,
+            -17.189675964029014,
+            0
+          ],
+          "max": [
+            2.612262604956829,
+            17.189675964029014,
+            19.725
+          ]
+        }
+      },
+      "dimensions": [
+        120,
+        120
+      ],
+      "directory": "assets/cache/ca002e084c8eb0af618bf22d93b7921d446168689dbefa03cb75c8769bb579d2"
+    },
+    "arm.first_person_cyan": {
+      "id": "arm.first_person_cyan",
+      "type": "model",
+      "tags": [
+        "arm",
+        "cyan",
+        "first-person",
+        "camera"
+      ],
+      "provenance": {
+        "source": "Corrected Murasama project",
+        "object": "Blue First-Person Arm"
+      },
+      "metadata": {
+        "sceneDefaults": {
+          "space": "camera",
+          "pose": {
+            "right_arm": {
+              "ROT_Z": 12,
+              "ROT_X": 0,
+              "ROT_Y": 0
+            }
+          },
+          "rotation": [
+            57.9,
+            -22.8,
+            11.43
+          ],
+          "scale": [
+            0.37,
+            0.37,
+            0.37
+          ],
+          "position": [
+            4.72,
+            -2.85,
+            12.3
+          ],
+          "castShadow": false,
+          "name": "Cyan first-person arm"
+        }
+      },
+      "dimensions": [
+        64,
+        64
+      ],
+      "files": {
+        "texture": {
+          "name": "texture-26d0a7064c0f6840.png",
+          "sha256": "26d0a7064c0f684066d0ac6b34463a60493dad431150eaae0444234da2fb0dd2"
+        },
+        "model": {
+          "name": "model-d0d1fadad0133b49.mimodel",
+          "sha256": "f42fd26c7b16cd536a786b29a99b7a939340fabc61c5dd277b7da933e6091fe9"
+        }
+      },
+      "directory": "assets/cache/e8eaa5e5b3cedfd8a60903d3716bee87ed75d1c8ea2bc95356d49a589a909239"
+    }
+  }
+}

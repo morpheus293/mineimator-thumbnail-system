@@ -1,0 +1,18 @@
+{
+  "name": "Cave entrance and underground chamber",
+  "size": [960, 640],
+  "camera": {"position":[74,-273,105], "rotation":[16,0,-16], "fov":42},
+  "background": {"sky_clouds_show":false, "fog_show":false},
+  "environment": {
+    "palette": {
+      "grass":{"id":"minecraft:grass_block"}, "dirt":{"id":"minecraft:dirt"}, "stone":{"id":"minecraft:stone"}
+    },
+    "operations": [
+      {"op":"fill", "footprint":{"polygon":[[-7,-5],[6,-5],[8,2],[5,6],[-6,6],[-8,1]]}, "fromZ":-3,
+       "top":{"axis":"x","from":4,"to":6,"run":4},
+       "layers":[{"material":"grass","depth":1},{"material":"dirt","depth":1},{"material":"stone"}]},
+      {"op":"cut", "footprint":{"rect":{"from":[-2,-6],"to":[2,1]}}, "fromZ":-1,"toZ":3},
+      {"op":"cut", "ellipsoid":{"center":[0,1.5,1],"radii":[3.3,4.7,2.3]}}
+    ]
+  }
+}

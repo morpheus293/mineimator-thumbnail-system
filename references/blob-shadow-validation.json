@@ -1,0 +1,36 @@
+{
+  "texture": "pure black RGBA; symmetric monotonic radial alpha",
+  "material": "zero emission, zero metallic, roughness 1; normal alpha blend",
+  "castShadows": false,
+  "guiInteractions": 0,
+  "outputs": [
+    {
+      "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\work\\blob-shadow-validation\\isolated\\control.png",
+      "sha256": "7f1be9bbbcea757ee1262fc9725ada54e863965583e4abf4addd312da6bce14d",
+      "bridgeCalls": 4,
+      "opacity": 0,
+      "elapsedMs": 2359
+    },
+    {
+      "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\work\\blob-shadow-validation\\isolated\\opacity-02.png",
+      "sha256": "032596981a067aa813a048434994d66b853101db714dd63627fb90db32361279",
+      "bridgeCalls": 4,
+      "opacity": 0.2,
+      "elapsedMs": 2270
+    },
+    {
+      "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\work\\blob-shadow-validation\\isolated\\opacity-04.png",
+      "sha256": "9e88c105b01bed7bfb26b70d98c80419e51eabd36f420391e76bdc39a7921452",
+      "bridgeCalls": 4,
+      "opacity": 0.4,
+      "elapsedMs": 2254
+    },
+    {
+      "render": "C:\\Users\\anonc\\Documents\\Codex\\2026-12-09\\thu\\work\\blob-shadow-validation\\isolated\\opacity-065.png",
+      "sha256": "ac8a08954c1f3cccdfe93f8411dc10573de40f87cb5e1688053ce8d10524f19e",
+      "bridgeCalls": 4,
+      "opacity": 0.65,
+      "elapsedMs": 2175
+    }
+  ]
+}

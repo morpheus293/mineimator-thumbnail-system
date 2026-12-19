@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "blobShadow": {
+    "textureAsset": "material/blob-shadow",
+    "radius": [
+      8,
+      4
+    ],
+    "opacity": 0.42,
+    "bias": 0.04,
+    "heading": 0,
+    "alphaMode": 1,
+    "supersampling": 2
+  }
+}

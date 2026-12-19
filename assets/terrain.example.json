@@ -1,0 +1,19 @@
+{
+  "name": "Layered terrain with a recessed stone floor",
+  "size": [960, 640],
+  "camera": { "position": [109, -210, 155], "rotation": [30, 0, -27], "fov": 40 },
+  "background": { "ground_show": false, "sky_clouds_show": false, "fog_show": false },
+  "objects": [
+    { "id": "base", "name": "Stone foundation", "native": { "kind": "block", "id": "minecraft:stone" }, "corner": [-64, -48, -32], "repeat": [8, 7, 1] },
+    { "name": "West cut bank", "native": { "kind": "block", "id": "minecraft:dirt" }, "corner": [-64, -48, -16], "repeat": [2, 7, 1] },
+    { "name": "East cut bank", "native": { "kind": "block", "id": "minecraft:dirt" }, "corner": [32, -48, -16], "repeat": [2, 7, 1] },
+    { "name": "Front cut bank", "native": { "kind": "block", "id": "minecraft:dirt" }, "corner": [-32, -48, -16], "repeat": [4, 1, 1] },
+    { "name": "Back cut bank", "native": { "kind": "block", "id": "minecraft:dirt" }, "corner": [-32, 32, -16], "repeat": [4, 2, 1] },
+    { "name": "West grass", "native": { "kind": "block", "id": "minecraft:grass_block" }, "corner": [-64, -48, 0], "repeat": [2, 7, 1] },
+    { "name": "East grass", "native": { "kind": "block", "id": "minecraft:grass_block" }, "corner": [32, -48, 0], "repeat": [2, 7, 1] },
+    { "name": "Front grass", "native": { "kind": "block", "id": "minecraft:grass_block" }, "corner": [-32, -48, 0], "repeat": [4, 1, 1] },
+    { "name": "Back grass", "native": { "kind": "block", "id": "minecraft:grass_block" }, "corner": [-32, 32, 0], "repeat": [4, 2, 1] },
+    { "name": "Raised platform", "native": { "kind": "block", "id": "minecraft:stone" }, "corner": [-32, 48, 16], "repeat": [4, 1, 1] },
+    { "name": "Stairs to the platform", "native": { "kind": "block", "id": "minecraft:stone_brick_stairs", "state": { "facing": "east", "half": "bottom", "shape": "straight" } }, "corner": [-32, 32, 16], "repeat": [4, 1, 1] }
+  ]
+}

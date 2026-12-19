@@ -1,0 +1,49 @@
+{
+  "progress": 0.5,
+  "health": 20,
+  "height": 270,
+  "scale": 5,
+  "armor": 15,
+  "level": 27,
+  "width": 960,
+  "food": 20,
+  "slots": [
+    {
+      "count": 1,
+      "id": "diamond_pickaxe"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    },
+    {
+      "count": 64,
+      "id": "diamond"
+    }
+  ],
+  "selected": 0
+}

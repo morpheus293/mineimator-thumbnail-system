@@ -1,0 +1,26 @@
+{
+  "name": "Elevated platform and ground contacts",
+  "size": [960, 640],
+  "camera": {"position":[138,-254,170], "rotation":[27,0,-29], "fov":40},
+  "background": {"sky_clouds_show":false, "fog_show":false},
+  "objects": [
+    {"id":"steve","native":{"kind":"character","id":"player"},"ground":{"at":[5,23]},"rotation":[0,0,147]},
+    {"id":"pig","native":{"kind":"character","id":"pig","state":{"saddle":"false"}},"ground":{"at":[67,-17]},"rotation":[0,0,142]},
+    {"id":"post-upper","asset":"survey-post","ground":{"at":[-30,19],"anchor":[0,0,4]},"rotation":[0,0,20]},
+    {"id":"post-lower","asset":"survey-post","ground":{"at":[67,-58],"anchor":[0,0,4]},"rotation":[0,0,-20],"scale":1.25}
+  ],
+  "environment": {
+    "palette": {
+      "grass":{"id":"minecraft:grass_block"}, "dirt":{"id":"minecraft:dirt"},
+      "stone":{"id":"minecraft:stone"}, "masonry":{"id":"minecraft:stone_bricks"}
+    },
+    "operations": [
+      {"op":"fill", "footprint":{"rect":{"from":[-7,-5],"to":[7,6]}}, "fromZ":-2,"top":0,
+       "layers":[{"material":"grass","depth":1},{"material":"dirt"}]},
+      {"op":"fill", "footprint":{"rect":{"from":[-3,-1],"to":[3,4]}}, "fromZ":0,"top":3,
+       "layers":[{"material":"masonry","depth":1},{"material":"stone"}]},
+      {"op":"fill", "footprint":{"rect":{"from":[-1,-4],"to":[1,-1]}}, "fromZ":0,
+       "top":{"axis":"y","from":1,"to":3}, "layers":[{"material":"masonry"}]}
+    ]
+  }
+}

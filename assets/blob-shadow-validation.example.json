@@ -1,0 +1,124 @@
+{
+  "name": "Blob shadow validation",
+  "size": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position": [
+      33,
+      -108,
+      48
+    ],
+    "rotation": [
+      29,
+      0,
+      0
+    ],
+    "fov": 47.5
+  },
+  "world": {
+    "name": "Minecraft plains – original world blocks",
+    "region": "C:/Users/anonc/Documents/Codex/2026-12-09/thu/work/plains-scene-world/region",
+    "from": [
+      -420,
+      61,
+      -740
+    ],
+    "to": [
+      -268,
+      96,
+      -610
+    ],
+    "position": [
+      -1240,
+      -440,
+      -96
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "values": {
+      "POS_X": -1240,
+      "POS_Y": -440,
+      "POS_Z": -96,
+      "ROT_X": 0,
+      "ROT_Y": 0,
+      "ROT_Z": 0
+    }
+  },
+  "objects": [
+    {
+      "id": "weapon",
+      "asset": "m1911a1",
+      "position": [
+        33,
+        -37,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        -90
+      ],
+      "length": 24,
+      "castShadow": false,
+      "blobShadow": {
+        "radius": [
+          14,
+          8
+        ],
+        "opacity": 0.4,
+        "groundZ": 0
+      }
+    }
+  ],
+  "background": {
+    "ground_show": false,
+    "biome": "plains",
+    "sky_color": "#83cdf7",
+    "sky_time": -38,
+    "sky_rotation": 123,
+    "twilight": false,
+    "sunlight_strength": 1.33,
+    "sunlight_angle": 1.15,
+    "sunlight_color": "#fff6ec",
+    "ambient_color": "#8e9ab3",
+    "sky_clouds_show": true,
+    "sky_clouds_mode": "faded",
+    "sky_clouds_height": 164,
+    "sky_clouds_size": 100,
+    "sky_clouds_thickness": 3,
+    "sky_clouds_speed": 0,
+    "sky_clouds_offset": 170,
+    "sky_clouds_color": "#f2f6ff",
+    "fog_show": true,
+    "fog_sky": true,
+    "fog_color_custom": true,
+    "fog_color": "#bddff6",
+    "fog_distance": 2400,
+    "fog_size": 1360
+  },
+  "render": {
+    "render_samples": 24,
+    "render_distance": 4200,
+    "render_ssao": true,
+    "render_ssao_radius": 5,
+    "render_ssao_power": 0.8,
+    "render_shadows": true,
+    "render_shadows_sun_buffer_size": 4096,
+    "render_aa": true,
+    "render_aa_power": 4,
+    "render_texture_filtering": false,
+    "render_transparent_block_texture_filtering": false,
+    "render_indirect": false,
+    "material_maps": false
+  }
+}
