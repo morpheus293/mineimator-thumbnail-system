@@ -1,7 +1,8 @@
 import { projectMeshes } from './mesh-bundle.mjs';
 import path from 'node:path';
 import { readChunk, lookup } from './anvil.mjs';
-import { blockSize, compileEnvironment, fields, point } from './environment.mjs';
+import { blockSize, compileEnvironment } from './environment.mjs';
+import { fields, point } from './validation.mjs';
 import { take, transform, inverse, values } from './production.mjs';
 
 const swap = ([x,y,z]) => [x,z,y];

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {fields} from './environment.mjs';
+import {fields} from './validation.mjs';
 import {loadCuboidModel, modelGeometry, requireSemanticTransform} from './model-geometry.mjs';
 import {requireStaticRoot, setPoseChannels} from './model-pose.mjs';
 import {frameProjection} from './preflight.mjs';

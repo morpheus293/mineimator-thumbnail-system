@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import {sha256} from './files.mjs';
+import {fileAxes} from './math.mjs';
 
 function fileDigest(filename){
   const file=fs.openSync(filename,'r');
@@ -17,7 +19,7 @@ function fileDigest(filename){
 }
 
 // Format 34 serializes Minecraft XYZ in X,Z,Y order.
-export const filePoint=([x,y,z])=>[x,z,y];
+export {fileAxes as filePoint} from './math.mjs';
 
 export function importedWorldName(resource,project){
   const {world_box_start:from,world_box_end:to,world_regions_dir:source}=resource;
@@ -44,14 +46,14 @@ export function importedWorldName(resource,project){
       files.push([name,fileDigest(path.join(region,name))]);
   }
   const signature=[from,to,resource.world_filter_mode??0,resource.world_filter_array??[],files];
-  return 'Terrain-v2-'+createHash('sha256').update(JSON.stringify(signature)).digest('hex').slice(0,24);
+  return 'Terrain-v2-'+sha256(JSON.stringify(signature)).slice(0,24);
 }
 
 export function manifestWorldResource(world,manifest){
   const region=path.resolve(path.dirname(path.resolve(manifest)),world.region);
   const resource={
     id:'res_world',type:'fromworld',world_regions_dir:region.replaceAll('\\','/'),
-    world_box_start:filePoint(world.from),world_box_end:filePoint(world.to),
+    world_box_start:fileAxes(world.from),world_box_end:fileAxes(world.to),
     world_filter_mode:0,world_filter_array:[],scenery_tl_add:false,scenery_download_skins:false
   };
   return {...resource,filename:importedWorldName(resource,manifest)};

@@ -1,8 +1,8 @@
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import {sha256,parseJson} from './files.mjs';
+import {rendererProfile,rendererSha256} from './renderer-config.mjs';
 
-export const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const keyPattern=/^[a-f0-9]{64}$/;
 const carrierPattern=/^_mesh-([a-f0-9]{64})\.blocks$/;
 export const isMeshCarrier=filename=>typeof filename==='string'&&path.basename(filename).startsWith('_mesh-');
@@ -12,7 +12,7 @@ function checkedFile(directory,name,hash) {
   if(!stat?.isFile())throw Error('Missing mesh dependency '+name);
   if(stat.size>32*1024*1024)throw Error('Mesh dependency exceeds size limit '+name);
   const bytes=fs.readFileSync(path.join(directory,name));
-  if(hash&&digest(bytes)!==hash)throw Error('Mesh dependency hash mismatch '+name);
+  if(hash&&sha256(bytes)!==hash)throw Error('Mesh dependency hash mismatch '+name);
   return bytes;
 }
 
@@ -20,9 +20,11 @@ export function readMeshBundle(directory,filename) {
   const match=carrierPattern.exec(filename);
   if(!match)throw Error('Invalid mesh carrier name '+filename);
   const metadata=filename+'.json';
-  const manifest=JSON.parse(checkedFile(directory,metadata,match[1]));
+  const manifest=parseJson(checkedFile(directory,metadata,match[1]));
+  if(manifest.renderer!==rendererProfile||manifest.rendererSha256!==rendererSha256)
+    throw Error('Unsupported mesh manifest renderer '+metadata);
   if(manifest.schema!==1||!Array.isArray(manifest.geometry)||!manifest.geometry.length||
-    manifest.geometry.length>300000||!Array.isArray(manifest.landmarks)||manifest.landmarks.length!==6||manifest.renderer!=='extended-2.0.2-win-format2-v1'||
+    manifest.geometry.length>300000||!Array.isArray(manifest.landmarks)||manifest.landmarks.length!==6||
     ![manifest.texture,manifest.cache,manifest.carrier].every(hash=>typeof hash==='string'&&keyPattern.test(hash)))
     throw Error('Invalid mesh manifest '+metadata);
   const hashes={

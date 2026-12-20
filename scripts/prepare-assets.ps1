@@ -14,7 +14,8 @@ $catalogPath = [IO.Path]::GetFullPath($Catalog,(Get-Location).ProviderPath)
 [IO.Directory]::CreateDirectory((Split-Path -Parent $catalogPath)) | Out-Null
 $converter = Join-Path $PSScriptRoot 'convert-bedrock.mjs'
 $atlasScript = Join-Path $PSScriptRoot 'make-atlas.ps1'
-$scriptVersions = @($converter,$atlasScript,$PSCommandPath) | ForEach-Object { (Get-FileHash -LiteralPath $_).Hash }
+$scriptVersions = @($converter,$atlasScript,$PSCommandPath,(Join-Path $PSScriptRoot 'files.mjs'),(Join-Path $PSScriptRoot 'math.mjs')) |
+  ForEach-Object { (Get-FileHash -LiteralPath $_).Hash }
 $fileHashes = @{}
 $prepared = [ordered]@{}
 $hits = 0

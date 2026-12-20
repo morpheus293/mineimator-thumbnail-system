@@ -1,24 +1,13 @@
-export function vector(value, field) {
-  if (!Array.isArray(value) || value.length !== 3 || !value.every(Number.isFinite)) {
-    throw new Error(field + " needs three finite coordinates.");
-  }
-  return value;
-}
+import {apply,axes,cross,multiply,product,transpose} from './math.mjs';
+import {vector} from './validation.mjs';
+export {vector} from './validation.mjs';
 
 const radians = Math.PI / 180;
-const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
-const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
 const unit = (a,field) => {
   const length = Math.hypot(...a);
   if (length < 1e-8) throw new Error(field + " needs a nonzero direction. Forward and up must not be parallel.");
   return a.map(value => value/length);
 };
-const transpose = m => m[0].map((_,i)=>m.map(row=>row[i]));
-const multiply = (a,b) => {
-  const columns = transpose(b);
-  return a.map(row=>columns.map(column=>dot(row,column)));
-};
-const apply = (m,v) => m.map(row=>dot(row,v));
 
 // Native matrix_build transposes the engine's rotation product.
 export function rotationMatrix(rotation) {
@@ -43,7 +32,7 @@ function basis(forward, up, label) {
 }
 
 export function scaledAnchor(anchor, scale, rotation) {
-  return apply(rotationMatrix(rotation),anchor.map((value,i)=>value*scale[i]));
+  return apply(rotationMatrix(rotation),product(anchor,scale));
 }
 
 export function aimRotation(aim, calibration, metadata, label) {
@@ -67,7 +56,7 @@ export function expandRigs(rigs) {
     const [mx,my,mz] = vector(arm.position ?? [0,0,0],"arm.position");
     const scale = arm.scale ?? 1;
     const nominalScale = vector(typeof scale === "number" ? [scale,scale,scale] : scale,"arm.scale");
-    const armScale = vector(nominalScale.map((value,i)=>arm.values?.[["SCA_X","SCA_Y","SCA_Z"][i]] ?? value),"arm scale");
+    const armScale = vector(axes.map((axis,i)=>arm.values?.["SCA_"+axis] ?? nominalScale[i]),"arm scale");
     if (["POS_X","POS_Y","POS_Z","ROT_X","ROT_Y","ROT_Z"].some(key=>Object.hasOwn(arm.values ?? {},key))) {
       throw new Error(label+" arm transform belongs in arm.position and arm.rotation.");
     }
@@ -76,7 +65,7 @@ export function expandRigs(rigs) {
       { id, type:"group", space:"camera", name:label, position:rig.position, rotation:rig.rotation },
       { id:id+"-mount", type:"group", parent:id, name:label+" arm mount", position:[mx,my,mz], rotation:arm.rotation },
       { id:id+"-arm", parent:id+"-mount", name:arm.name ?? "First-person arm", asset:arm.asset, scale:armScale, pose:arm.pose, values:arm.values, castShadow:arm.castShadow ?? false },
-      { id:id+"-socket", type:"group", parent:id+"-mount", name:label+" grip socket", position:anchor.map((value,i)=>value*armScale[i]) },
+      { id:id+"-socket", type:"group", parent:id+"-mount", name:label+" grip socket", position:product(anchor,armScale) },
       { ...held, id:id+"-held", parent:id+"-socket", space:"parent", name:held.name ?? "Held item",
         position:held.offset, aim:held.aim ?? {}, anchorGrip:true, castShadow:held.castShadow ?? false }
     ];

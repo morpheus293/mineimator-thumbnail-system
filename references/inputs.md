@@ -13,7 +13,7 @@ node "$skill/scripts/build-project.mjs" "work/scene.json" "work/catalog.json" "o
 pwsh -NoProfile -File "$skill/scripts/compare-render.ps1" -Reference "reference.png" -Render "outputs/thumbnail.png" -Output "work/comparison.png"
 ```
 
-Reuse the cache location across jobs when useful and permitted. Its keys include source and converter content plus the asset options. The catalog points at this cache, and the project builder copies only the assets it uses into the project directory. Use `-Width` and `-Height` for exports other than 1920 × 1080. The preview places the reference on the left.
+Reuse the preparation cache across jobs. Keys include source bytes, converter code and asset options. Relative asset directories resolve from the catalog JSON. The builder stages used assets, including declared model texture sidecars. For the separate registry cache, see [asset cache setup](production.md#asset-registry-and-authentic-particle-retrieval). Pass `-Width` and `-Height` to the comparison helper for other export sizes; it places the reference on the left.
 
 ## Asset manifest
 

@@ -1,10 +1,10 @@
-import fs from 'node:fs';
 import path from 'node:path';
-import {vector} from './scene-rig.mjs';
+import {readJson} from './files.mjs';
+import {vector} from './validation.mjs';
 import {cuboidWorld, fileAxes, one, product, sceneTransforms, zero} from './native-transform.mjs';
 
 export function loadCuboidModel(file) {
-  const model = JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+  const model = readJson(file);
   const parts = new Map();
   const coordinates = (v,label) => fileAxes(vector(v,label));
   if (model.format || model.variants || !Array.isArray(model.parts)) throw Error('Unsupported model format');

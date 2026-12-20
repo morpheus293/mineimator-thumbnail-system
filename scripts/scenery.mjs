@@ -1,8 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
-import {assetHash} from './asset-registry.mjs';
+import {sha256,writeAtomic} from './files.mjs';
 
 export const sceneryFormats = {
   '.schematic': 'gzip-compressed classic MCEdit or palette version 1',
@@ -124,7 +123,7 @@ export function readScenerySources(objects, sceneDirectory) {
     if (extension === '.nbt') throw Error('Structure .nbt loads without visible scenery on this Extended renderer');
     if (!Object.hasOwn(sceneryFormats, extension)) throw Error('Scenery requires a .schematic or .blocks file: ' + source);
     const bytes = fs.readFileSync(source);
-    sources.set(source, {extension, bytes, sha256:assetHash(bytes)});
+    sources.set(source, {extension, bytes, sha256:sha256(bytes)});
   }
   return sources;
 }
@@ -146,7 +145,7 @@ export function sceneryResource(source, selector, pack) {
     scenery_tl_add:false, scenery_download_skins:false, scenery_palette:0, scenery_integrity:1,
     scenery_integrity_invert:false, randomize:selector.randomize ?? false
   };
-  const key = assetHash(JSON.stringify([1, source.extension, source.sha256, settings,
+  const key = sha256(JSON.stringify([1, source.extension, source.sha256, settings,
     pack.version, pack.metadataSha256, pack.archiveSha256]));
   const filename = '_scenery-' + key + source.extension;
   return {
@@ -165,11 +164,5 @@ export function stageScenery(directory, filename, bytes) {
   }
   if (existing && bytes.equals(existing)) return;
   if (existing) fs.rmSync(destination + '.meshcache', {force:true});
-  const temporary = destination + '.' + crypto.randomUUID() + '.tmp';
-  try {
-    fs.writeFileSync(temporary, bytes, {flag:'wx'});
-    fs.renameSync(temporary, destination);
-  } finally {
-    fs.rmSync(temporary, {force:true});
-  }
+  writeAtomic(destination,bytes);
 }

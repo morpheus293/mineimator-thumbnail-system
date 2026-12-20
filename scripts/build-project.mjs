@@ -1,20 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import {fileURLToPath} from "node:url";
 import { aimRotation, expandRigs, scaledAnchor, vector } from "./scene-rig.mjs";
 import { shadowTexture } from "./shadow-texture.mjs";
 import { blobShadow, expandBlobShadows } from "./blob-shadow.mjs";
 import { openNativeAssets, nativeTemplate } from "./native-assets.mjs";
-import { assetHash, pngDimensions } from "./asset-registry.mjs";
+import { catalogAssetDirectory } from "./asset-registry.mjs";
+import { readJson as read, writeJson, sha256, pngDimensions } from "./files.mjs";
+import { modelTextures } from "./project-files.mjs";
 import { readScenerySources, sceneryResource, scenerySourcePath, stageScenery, validateScenerySources } from "./scenery.mjs";
 import { readMeshBundle, meshTemplate, meshTimelineSettings } from "./mesh-bundle.mjs";
 import { expandEnvironment } from "./environment-scene.mjs";
-import { filePoint, manifestWorldResource } from "./imported-world.mjs";
+import { manifestWorldResource } from "./imported-world.mjs";
+import { axes,fileAxes } from "./math.mjs";
 
-const read = file => JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
 const fail = message => { throw new Error(message); };
-const axes = ["X","Y","Z"];
 
 function offsetOriginForAnchor(pose, anchor) {
   const offset = scaledAnchor(anchor,axes.map(axis=>pose["SCA_"+axis]),axes.map(axis=>pose["ROT_"+axis]));
@@ -68,16 +68,18 @@ export function build(scenePath, catalogPath, projectPath, nativeAssets, inputs 
     if (!/^[a-z0-9][a-z0-9._-]{0,62}$/.test(id)) fail("Invalid asset id " + id);
     if (!Object.hasOwn(catalog.assets, id)) fail("Asset is missing from the catalog: " + id);
     const asset = catalog.assets[id];
-    const staged = file => {
-      if (path.basename(file) !== file || !fs.statSync(path.join(asset.directory, file)).isFile())
-        fail("Invalid cached asset file: " + file);
-      exports.set(file, path.join(asset.directory, file));
+    const directory = catalogAssetDirectory(catalogPath??scenePath,asset.directory);
+    const staged = (file,sidecar=false) => {
+      const source = path.join(directory,file);
+      if ((!sidecar&&path.basename(file)!==file)||!fs.statSync(source,{throwIfNoEntry:false})?.isFile())
+        fail("Invalid or missing cached asset file for " + id + ": " + source);
+      exports.set(file,source);
       return file;
     };
     const resource = "res_" + id, template = "lib_" + id;
     const result = { asset, template };
     if(asset.type==='mesh') {
-      const bundle=readMeshBundle(asset.directory,asset.files.carrier.name);
+      const bundle=readMeshBundle(directory,asset.files.carrier.name);
       for(const name of Object.keys(bundle.hashes))staged(name);
       const binding=meshTemplate(id,bundle.filename,bundle.texture);
       result.template=binding.template.id;
@@ -92,8 +94,9 @@ export function build(scenePath, catalogPath, projectPath, nativeAssets, inputs 
       templates.push({ id: template, type: "surface", name: id, shape: { tex: resource, face_camera: true } });
     } else if (asset.type === "model") {
       staged(asset.model);
-      result.model = read(path.join(asset.directory, asset.model));
+      result.model = read(path.join(directory, asset.model));
       if (result.model.texture !== asset.texture) fail("Model texture does not match cached texture: " + id);
+      for(const texture of modelTextures(result.model))staged(texture,true);
       resources.push({ id: resource, type: "model", filename: asset.model });
       templates.push({ id: template, type: "model", name: result.model.name, model: resource });
     } else fail("Unrecognized catalog asset type: " + asset.type);
@@ -115,7 +118,7 @@ export function build(scenePath, catalogPath, projectPath, nativeAssets, inputs 
     const defaults = catalog.assets[item.asset]?.metadata?.sceneDefaults;
     return defaults ? {...defaults, ...item} : item;
   });
-  objects.push(...expandRigs(scene.firstPersonRigs ?? []));
+  objects.push(...(inputs.rigObjects??expandRigs(scene.firstPersonRigs ?? [])));
   const objectIds = new Map();
   const outputIds = new Map([["camera",camera.id]]);
   for (const item of objects) {
@@ -174,7 +177,7 @@ export function build(scenePath, catalogPath, projectPath, nativeAssets, inputs 
   }
 
   function stageNativeFile(bytes, extension) {
-    const digest = assetHash(bytes);
+    const digest = sha256(bytes);
     const filename = "_native-" + digest + extension;
     nativeFiles.set(filename, bytes);
     return {digest, filename};
@@ -206,7 +209,7 @@ export function build(scenePath, catalogPath, projectPath, nativeAssets, inputs 
       fields = {type:"model", model:nativeResource("model", stageNativeFile(model, ".mimodel"))};
     } else fields = nativeTemplate(asset);
     // Adapted from Wallecabj12's mineimator-mcp add_block. See references/mineimator-mcp.LICENSE.
-    if (repeat) Object.assign(fields.block, {repeat_enable:true, repeat:filePoint(repeat)});
+    if (repeat) Object.assign(fields.block, {repeat_enable:true, repeat:fileAxes(repeat)});
     const template = {id, name:asset.id, ...fields};
     templates.push(template);
     nativeTemplates.set(key, template);
@@ -362,12 +365,13 @@ export function build(scenePath, catalogPath, projectPath, nativeAssets, inputs 
   for (const [file,bytes] of nativeFiles) fs.writeFileSync(path.join(output,file),bytes);
   for (const [file,source] of exports) {
     const destination=path.join(output,file);
-    if (path.resolve(source)!==destination) fs.copyFileSync(source,destination);
+    if (path.resolve(source)!==destination){
+      fs.mkdirSync(path.dirname(destination),{recursive:true});
+      fs.copyFileSync(source,destination);
+    }
   }
   if (groundShadows.length) fs.writeFileSync(path.join(output,shadowFile),shadowTexture());
-  const temp=projectPath+"."+crypto.randomUUID()+".tmp";
-  fs.writeFileSync(temp,JSON.stringify(project,null,2));
-  fs.renameSync(temp,projectPath);
+  writeJson(projectPath,project);
   const scenery = [...sceneryTemplates.values()].map(({resource, meshCache, source}) => ({
     filename:resource.filename, meshCache, sourceSha256:source.sha256, randomize:resource.randomize
   }));

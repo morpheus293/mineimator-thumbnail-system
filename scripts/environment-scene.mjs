@@ -1,4 +1,5 @@
-import {compileEnvironment, fields, footprint, footprintCells, isRecord, point} from './environment.mjs';
+import {compileEnvironment, footprint, footprintCells} from './environment.mjs';
+import {fields, isRecord, point} from './validation.mjs';
 
 const positionKeys = ['POS_X','POS_Y','POS_Z'];
 

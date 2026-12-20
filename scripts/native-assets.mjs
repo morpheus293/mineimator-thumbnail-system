@@ -2,9 +2,10 @@
 // (src/assets.js, 92f685f065f365eb0e2c40d087a7b4539f8cc5d9). See ../references/mineimator-mcp.LICENSE.
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {assetHash, cacheTexture} from './asset-registry.mjs';
+import {cacheTexture} from './asset-registry.mjs';
+import {sha256,fileSha256,parseJson as json,runPowerShell} from './files.mjs';
+import {isRecord as record} from './validation.mjs';
 import {minecraftPackFiles} from './renderer-config.mjs';
 
 const modelKinds = {character: 'char', special_block: 'spblock'};
@@ -12,10 +13,8 @@ const kinds = ['character', 'special_block', 'block', 'item', 'texture'];
 const texturePrefix = 'assets/minecraft/textures/';
 const modelPrefix = 'assets/minecraft/models/';
 const zipReader = fileURLToPath(new URL('./retrieve-entry.ps1', import.meta.url));
-const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const parseState = str => Object.fromEntries((str || '').split(',').filter(Boolean).map(pair => pair.split('=').map(s => s.trim())));
 const optionValue = option => record(option) ? option.value : option;
-const json = bytes => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
 
 function modelParts(parts = []) {
   return parts.map(part => {
@@ -110,8 +109,8 @@ export function openNativeAssets(config) {
   function pack() {
     return provenance ??= {
       version: files.version, patch: data.patch ?? 0,
-      metadata: files.metadata, metadataSha256: assetHash(metadata),
-      archive: files.archive, archiveSha256: assetHash(fs.readFileSync(files.archive))
+      metadata: files.metadata, metadataSha256: sha256(metadata),
+      archive: files.archive, archiveSha256: fileSha256(files.archive)
     };
   }
 
@@ -121,9 +120,8 @@ export function openNativeAssets(config) {
     const missing = [...new Set([...entries, ...knownDiffuse])].filter(entry => !payloads.has(entry));
     const dynamicDiffuse = diffuseModels.filter(entry => !payloads.has(entry));
     if (!missing.length && !index) return;
-    const result = JSON.parse(execFileSync('pwsh', [
-      '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', zipReader, '-Archive', files.archive, '-Batch'
-    ], {input: JSON.stringify({entries: missing, index, diffuseModels: dynamicDiffuse}), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true}));
+    const result = json(runPowerShell(zipReader,['-Archive',files.archive,'-Batch'],
+      {input: JSON.stringify({entries: missing, index, diffuseModels: dynamicDiffuse}), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}));
     for (const [name, bytes] of Object.entries(result.files)) payloads.set(name, Buffer.from(bytes, 'base64'));
     return result.index;
   }

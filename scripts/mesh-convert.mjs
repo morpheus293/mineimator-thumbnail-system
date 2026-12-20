@@ -1,14 +1,10 @@
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
+import {cross,dot,fileAxes,sub,times} from './math.mjs';
 
 // The format-2 writer and readback follow the verified Nightfall feasibility converter.
-export const rendererProfile='extended-2.0.2-win-format2-v1';
-export const rendererSha256='a89337a500933d335d0ed9b245b7ddbcfc68e11ab79abd0b19e1608913704036';
-const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
-const sub = (a, b) => a.map((x, i) => x - b[i]);
-const mul = (a, k) => a.map(x => x * k);
-const cross = (a, b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-const unit = a => mul(a, 1/Math.hypot(...a));
+export {rendererProfile,rendererSha256} from './renderer-config.mjs';
+const unit = a => times(a, 1/Math.hypot(...a));
 const xyz = (stream, index, stride) => stream.slice(index * stride, (index + 1) * stride);
 const range = vertices => {
   const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
@@ -24,9 +20,8 @@ const base = [0,0,0.8];
 const dimensions = [2,2,5];
 const cachePosition = ([x,y,z]) => [32-y,x,z];
 const cacheDirection = ([x,y,z]) => [-y,x,z];
-const mapSource = ([x,y,z]) => [x,z,y];
-const sourcePosition = v => mul(mapSource(sub(v,base)),16);
-const sourceNormal = v => unit(cacheDirection(mapSource(v)));
+const sourcePosition = v => times(fileAxes(sub(v,base)),16);
+const sourceNormal = v => unit(cacheDirection(fileAxes(v)));
 export const carrier = Buffer.from([0,0,0,1,0,1,0,1,0,0]); // empty Minecraft block cell
 
 export function convertEpicFightMesh(source,kind) {
@@ -94,7 +89,7 @@ export function convertEpicFightMesh(source,kind) {
     const [s1,t1]=sub(b.uv,a.uv),[s2,t2]=sub(c.uv,a.uv);
     const det=s1*t2-s2*t1;
     if(Math.abs(det)<1e-12) {uvDegenerate++;continue;}
-    const tangent=mul(sub(mul(e1,t2),mul(e2,t1)),1/det);
+    const tangent=times(sub(times(e1,t2),times(e2,t1)),1/det);
     for(const v of [a,b,c]) v.tangent=v.tangent.map((x,k)=>x+tangent[k]);
   }
   let packedNormalAngle=0, maxPositionError=0,maxUvError=0;
@@ -105,7 +100,7 @@ export function convertEpicFightMesh(source,kind) {
     vertexBytes.writeUInt32LE(pack(v.normal),offset+12);
     vertexBytes.writeUInt32LE(0xffffffff,offset+16);
     v.uv.forEach((x,j)=>vertexBytes.writeFloatLE(x,offset+20+j*4));
-    let tangent=sub(v.tangent,mul(v.normal,dot(v.normal,v.tangent)));
+    let tangent=sub(v.tangent,times(v.normal,dot(v.normal,v.tangent)));
     if(Math.hypot(...tangent)<1e-9) tangent=cross(v.normal,Math.abs(v.normal[2])<0.8?[0,0,1]:[0,1,0]);
     vertexBytes.writeUInt32LE(pack(unit(tangent)),offset+32);
   }

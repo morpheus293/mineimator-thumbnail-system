@@ -1,6 +1,6 @@
-# Mine-imator Thumbnail corrective cycle
+# Historical Mine-imator Thumbnail corrective cycle
 
-Installed in the Mine-imator Thumbnail skill directory on December 19, 2026. The release archive includes the installed changes, the previous versions of changed files, the tests, measured results and rollback instructions. The native Extended 2.0.2 bridge remained warm. All production input projects and asset files were exercised through copies.
+Installed on December 19, 2026. This page covers the original 45-test run and the subsequent 51-test follow-up. See [the handoff](../../HANDOFF.md) for the current checkout's verification. The release archive retains the previous versions and rollback instructions. Production inputs were exercised through copies with a warm Extended 2.0.2 bridge.
 
 ## Native acceptance
 
@@ -19,9 +19,9 @@ In the independent 4K scale-mode A/B fixture, the observed PNG centroids of thre
 
 Three controlled 4K face renders independently identified front plus edge, front plus opposite edge, and back plus edge. The raster mask found zero pixels for both hidden face colors in every render. Visible area counts were within 1.33% of the perspective-projected face areas, inside the declared 5% band.
 
-The item-to-model operation exported a native render, retained the replacement atlas, and kept the chosen grip, tip and guard within the 2 px **geometric** replacement tolerance. Its reported corner-model thickness is 0.75 world units. The source and target landmark correspondence was chosen from the two asset coordinate systems. No independent textured landmark or side-area measurement was made for that replacement image.
+The initial item-to-model export retained the atlas and held the chosen grip, tip and guard within the 2 px geometric tolerance. Reported thickness was 0.75 world units. Independent raster evidence was added in the follow-up below.
 
-## Regression and timing
+## Initial regression and timing
 
 - 45 automated tests ran. 38 passed, 7 skipped, and 0 failed. The skips require historical Nightfall/prototype assets or the historical Murasama terrain and revision fixture. The Claymore and both controlled native fixture tests ran.
 - The Claymore sequence made 8 CLI calls and 6 native exports in 30.63 s, including the background and clipped baselines. The separate position and inclination edits ran as project-only revisions in 35 and 55 ms. Same-scene combined framing, twist and reverse took 5.02, 5.06 and 4.89 s respectively, with one export and four bridge calls per command. The replacement took 3.94 s with one export. The 4K scale-mode A/B native renders each took about 3.48 s.

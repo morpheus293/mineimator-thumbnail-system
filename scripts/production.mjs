@@ -1,10 +1,11 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';
-import {execFileSync} from 'node:child_process';
-import {read,validate,copyProjectDependencies,render} from './thumbnail.mjs';
+import {validate,render} from './thumbnail.mjs';
+import {copyProjectDependencies} from './project-files.mjs';
+import {readJson as read,writeJson as save,fileSha256 as hash,pngDimensions,runPowerShell} from './files.mjs';
 import {vector,scaledAnchor,rotationMatrix,aimRotation} from './scene-rig.mjs';
 import {blobShadow} from './blob-shadow.mjs';
 import {particle} from './particle.mjs';
-import {getAsset,registerAsset,searchAssets,importCatalog,retrieveVanilla} from './asset-registry.mjs';
+import {assetCache,getAsset,registerAsset,searchAssets,importCatalog,retrieveVanilla} from './asset-registry.mjs';
 import {getNativeAssets,openNativeAssets} from './native-assets.mjs';
 import {sceneryFormats} from './scenery.mjs';
 import {projectMeshes} from './mesh-bundle.mjs';
@@ -12,11 +13,9 @@ import {assertPreflightFrame,requirePreflight} from './preflight.mjs';
 import {refreshImportedWorlds,importedWorldKeys} from './imported-world.mjs';
 import {editModelPose} from './model-pose.mjs';
 import {replaceItemModel} from './replace-model.mjs';
-import {apply,sceneTransforms,values} from './native-transform.mjs';
-const home=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'), axes=['X','Y','Z'];
-const plus=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=a=>{let n=Math.hypot(...a);if(n<1e-9)throw Error('Zero direction');return a.map(x=>x/n);};
-const save=(f,v)=>{fs.mkdirSync(path.dirname(path.resolve(f)),{recursive:true});const tmp=f+'.tmp';fs.writeFileSync(tmp,JSON.stringify(v,null,2));fs.renameSync(tmp,f);};
-const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+import {sceneTransforms,take,values} from './native-transform.mjs';
+import {add as plus,sub as minus,axes,apply,dot,transpose} from './math.mjs';
+const home=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 function validateSpec(spec){
  const allowed={poseModel:['calibration','center','height','inclination','frontTilt','twist','rotation','expect'],replaceItemModel:['model','source','target','landmarkTolerancePx'],particle:['block','position','count','size','radius'],orientWeapon:['asset','calibration','rotation','rotationDelta','viewAim','target','targetAnchor','forward','up','gripObject','handAnchor','gripWorld','gripCamera'],placeCamera:['position','rotation','anchor'],blobShadow:['shadow','position','groundZ','radius','opacity','bias','heading','castShadow'],texture:['resource','asset'],transform:['position','rotation','scale'],castShadow:['enabled']};
  for(const key of Object.keys(spec))if(!['schema','operations','size','render','overwriteProject','preflight'].includes(key))throw Error('Unknown revision field '+key);
@@ -26,17 +25,20 @@ function validateSpec(spec){
  }
 }
 function finite(n,label){if(!Number.isFinite(n))throw Error(label+' must be finite');return n;}
-const take=(t,p,d)=>axes.map(a=>values(t)[p+'_'+a]??d);
 function set(t,p,v){vector(v,p);t.keyframes??={};t.keyframes['0']??={};axes.forEach((a,i)=>t.keyframes['0'][p+'_'+a]=v[i]);}
 function object(p,id){const t=p.timelines.find(t=>t.id===id);if(!t)throw Error('Unknown object '+id+'; run inspect once');return t;}
 function parent(p,t){return t.parent&&t.parent!=='root'?object(p,t.parent):null;}
 function transform(p,t,point,direction=false){let v=scaledAnchor(point,take(t,'SCA',1),take(t,'ROT',0));if(!direction)v=plus(v,take(t,'POS',0));const par=parent(p,t);if(par){for(const key of ['position','rotation','scale'])if(t.inherit?.[key]===false||t['inherit_'+key]===false)throw Error('World anchor requires normal transform inheritance on '+t.id);return transform(p,par,v,direction);}return v;}
-function inverseLocal(t,v,direction=false){if(!direction)v=minus(v,take(t,'POS',0));const r=rotationMatrix(take(t,'ROT',0)),s=take(t,'SCA',1);if(s.some(x=>Math.abs(x)<1e-9))throw Error('Zero scale in anchor chain');return axes.map((_,i)=>dot(r.map(row=>row[i]),v)/s[i]);}
+function inverseLocal(t,v,direction=false){if(!direction)v=minus(v,take(t,'POS',0));const r=rotationMatrix(take(t,'ROT',0)),s=take(t,'SCA',1);if(s.some(x=>Math.abs(x)<1e-9))throw Error('Zero scale in anchor chain');return apply(transpose(r),v).map((value,i)=>value/s[i]);}
 function inverse(p,t,v,direction=false){const par=parent(p,t);return inverseLocal(t,par?inverse(p,par,v,direction):v,direction);}
 function camera(p){
  const t=object(p,p.project.view_main_camera);
  const {world}=sceneTransforms(p)(t);
- const direction=v=>unit(apply(world.linear,v));
+ const direction=v=>{
+  const axis=apply(world.linear,v),length=Math.hypot(...axis);
+  if(length<1e-9)throw Error('Zero direction');
+  return axis.map(value=>value/length);
+ };
  return {t,origin:world.origin,right:direction([-1,0,0]),up:direction([0,0,1]),forward:direction([0,1,0])};
 }
 export { values, take, object, transform, inverse, camera };
@@ -122,7 +124,7 @@ async function reviseProject(input,spec,output,png){const start=performance.now(
  const preflight=spec.preflight===undefined?undefined:requirePreflight(p,input,spec.preflight,spec.render?.frame,files);
  const preflightMs=performance.now()-t;
  const outDir=path.dirname(path.resolve(output));t=performance.now();
- copyProjectDependencies(p,input,output,terrainCaches.map(cache=>cache.from));
+ copyProjectDependencies(p,input,output,files);
  const dependencyCopyMs=performance.now()-t;t=performance.now();
  for(const [name,file] of files){const target=path.join(outDir,name);if(Buffer.isBuffer(file))fs.writeFileSync(target,file);else fs.copyFileSync(file,target);}save(output,p);const serializationWriteMs=performance.now()-t;
  let rendered,renderingMs=0,exportError;
@@ -156,8 +158,9 @@ async function productionRender(project,png,options,supersampling,checkedWorlds)
  let native;
  try{native=await render(temporary,hi,options,checkedWorlds);}
  finally{fs.rmSync(temporary,{force:true});}
- execFileSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(home,'scripts/downsample.ps1'),'-InputPng',hi,'-OutputPng',path.resolve(png),'-Width',String(size[0]),'-Height',String(size[1])],{windowsHide:true});
- const b=fs.readFileSync(png);if(b.readUInt32BE(16)!==size[0]||b.readUInt32BE(20)!==size[1])throw Error('Downsample dimensions mismatch');
+ runPowerShell(path.join(home,'scripts/downsample.ps1'),['-InputPng',hi,'-OutputPng',path.resolve(png),'-Width',String(size[0]),'-Height',String(size[1])]);
+ const b=fs.readFileSync(png),[width,height]=pngDimensions(b,'Downsample output must be PNG');
+ if(width!==size[0]||height!==size[1])throw Error('Downsample dimensions mismatch');
  return {render:path.resolve(png),sha256:hash(png),bridgeCalls:native.bridgeCalls,supersampling:2,nativeRender:hi,
   projectOpenMs:native.projectOpenMs,nativeRenderMs:native.nativeRenderMs};
 }
@@ -184,6 +187,9 @@ export async function command(cmd,a){switch(cmd){
   catch(error){return {assets:registered,nativeError:error.message};}
  }
  case 'assets-get':return a[0]==='--native'?{assets:getNativeAssets(read(a[1]))}:getAsset(a[0]);
+ case 'assets-cache':
+  if(a.length>1)throw Error('Usage: thumbnail.mjs assets-cache [SOURCE_CACHE]');
+  return assetCache(a[0]);
  case 'assets-import-mesh':return (await import('./mesh-import.mjs')).importEpicFightAsset(read(a[0]),path.dirname(path.resolve(a[0])));
  case 'assets-add':return registerAsset(read(a[0]));case 'assets-import':return {registered:importCatalog(a[0])};case 'assets-vanilla':return retrieveVanilla(a[0],a[1]);
  case 'revise':return revise(...a);
@@ -196,7 +202,7 @@ export async function command(cmd,a){switch(cmd){
    {...spec,id,op:({orient:'orientWeapon','place-camera':'placeCamera',blob:'blobShadow',texture:'texture',particle:'particle'})[cmd]}
   ]},output,png);
  }
- case 'help':return {architecture:'Method C: direct project edits + warm native render bridge',commands:['build SCENE.json [CATALOG.json] OUTPUT.miproject','terrain-query SCENE.json QUERIES.json','spatial-query PROJECT_OR_SCENE QUERIES.json','screen-query PROJECT QUERIES.json','preflight PROJECT CHECKS.json','preset NAME SCENE.json OUTPUT.json','render PROJECT PNG [OPTIONS.json]','revise PROJECT SPEC.json OUTPUT.miproject [PNG]','orient PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','place-camera PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','blob PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','texture PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','particle PROJECT ID OPTIONS.json OUTPUT.miproject','assets-search WORDS','assets-get ID','assets-get --native SELECTORS.json','assets-add SPEC.json','assets-import-mesh SPEC.json','assets-import CATALOG.json','assets-vanilla EXTRACTED_ROOT_OR_ZIP_OR_JAR PARTICLE_BASENAME'],revisionOperations:{particle:'Native block burst at frame 1. See references/production.md.'},nativeSelector:{kind:'character | special_block | block | item | texture',id:'Exact ID from assets-search',state:'Optional map of state names to string values'},
+ case 'help':return {architecture:'Method C: direct project edits + warm native render bridge',commands:['build SCENE.json [CATALOG.json] OUTPUT.miproject','terrain-query SCENE.json QUERIES.json','spatial-query PROJECT_OR_SCENE QUERIES.json','screen-query PROJECT QUERIES.json','preflight PROJECT CHECKS.json','preset NAME SCENE.json OUTPUT.json','render PROJECT PNG [OPTIONS.json]','revise PROJECT SPEC.json OUTPUT.miproject [PNG]','orient PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','place-camera PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','blob PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','texture PROJECT ID OPTIONS.json OUTPUT.miproject [PNG]','particle PROJECT ID OPTIONS.json OUTPUT.miproject','assets-search WORDS','assets-get ID','assets-get --native SELECTORS.json','assets-add SPEC.json','assets-import-mesh SPEC.json','assets-import CATALOG.json','assets-cache [SOURCE_CACHE]','assets-vanilla EXTRACTED_ROOT_OR_ZIP_OR_JAR PARTICLE_BASENAME'],revisionOperations:{particle:'Native block burst at frame 1. See references/production.md.'},nativeSelector:{kind:'character | special_block | block | item | texture',id:'Exact ID from assets-search',state:'Optional map of state names to string values'},
   nativeBlock:{repeat:'Optional positive integer counts [X,Y,Z], Z up',corner:'Optional parent-space minimum grid corner in scene units, 16 per block',position:'Alternative bottom-center pivot in scene units'},
   scenery:{file:'Manifest-relative or absolute file path',formats:sceneryFormats,randomize:'Optional boolean, default false'},
   environment:{geometry:'Palette, ordered layered fills and cuts, rectangular/polygon footprints, ramps and optional seed',

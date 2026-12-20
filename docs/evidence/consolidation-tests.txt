@@ -1,0 +1,71 @@
+﻿Γ£ö Claymore native position, inclination, twist, reverse and replacement (46843.7976ms)
+Γ£ö Claymore tip clips even with a visible anchor (7.1398ms)
+Γ£ö historical Claymore receipts only sampled one point (1.6537ms)
+{"error":"Cached asset missing: post (C:\\Users\\anonc\\AppData\\Local\\Temp\\mit-consolidation-HgoE3R\\assets\\cache\\01738d0a88f5acef95fbd4f6d37761333f6eb5a4f698f4180904d2c9783dc9ec\\survey-post.png). Use assets-cache [SOURCE_CACHE] or reimport the original asset."}
+{"error":"Missing project dependency: C:\\Users\\anonc\\AppData\\Local\\Temp\\mit-consolidation-ELCYsG\\src\\nested\\diffuse.png"}
+Γ£ö relative catalog asset directories belong to the catalog for both builders (206.6525ms)
+Γ£ö catalog import preserves sprites and registered sprites build from another directory (396.8268ms)
+Γ£ö rig-only registered arm and held models participate in build and cache keys (836.4067ms)
+Γ£ö build cache ignores unused catalog entries and verifies used output bytes (483.2055ms)
+Γ£ö catalog model sidecars are staged and tracked as build inputs (658.6623ms)
+Γ£ö registry cache status and hydration distinguish missing and corrupt bytes (802.0551ms)
+Γ£ö mesh bundles require the verified renderer hash even when all bundle hashes match (16.816ms)
+Γ£ö revision writes leave other writersΓÇÖ temporary files intact (101.3285ms)
+Γ£ö revision stages declared files and sidecars without copying unrelated siblings (195.6749ms)
+Γ£ö archive particle retrieval uses the PowerShell 7 invocation policy (143.7276ms)
+Γ£ö serializes native repeat axes and shares a template independently of placement (37.2871ms)
+Γ£ö rejects invalid repeat, ambiguous placement and invalid native state (145.9772ms)
+Γ£ö scenery builds deduplicate staging and preserve resource and cache on relocation (128.6307ms)
+Γ£ö scenery filename includes source and renderer pack content and rejects unsupported files (20.7237ms)
+Γ£ö frame 0 uses the first future keyframe values and checks its channels (16.0488ms)
+Γ£ö replacement rejects part textures and invalid atlas metadata (16.4892ms)
+Γ£ö calibrated orientation rejects child transforms that differ from the root mapping (15.8877ms)
+Γ£ö pose editing rejects animated child bodypart timelines (0.6736ms)
+Γ£ö ordinary cuboid loading rejects bend metadata and camera-facing shapes (83.0159ms)
+Γ£ö pose expectations are validated and cannot disable explicit targets (19.9294ms)
+Γ£ö selects the renderer version with newer archives present (12.9516ms)
+Γ£ö discovers all native kinds and retains registry search (1294.0633ms)
+Γ£ö resolves model variants and nested parts, block defaults, and exact items (598.6927ms)
+Γ£ö rejects misspellings, ambiguous IDs and invalid states (0.9ms)
+Γ£ö retrieves exact texture bytes and reports content-addressed cache provenance (599.0276ms)
+Γ£ö builds native scene without a catalog, validates hierarchy and reuses the build cache (1264.6492ms)
+Γ£ö supports mixed catalog and native texture builds and rejects crossed selectors (621.8554ms)
+Γ£ö orientation rejects the right framing with wrong twist, front or edge (1.5952ms)
+Γ£ö independent native 4K markers verify pivots, part offset and scale modes (13916.053ms)
+Γ£ö native 4K face colors independently identify front, back and both edges (14364.3701ms)
+∩╣ú registers separate authored variants and reproduces the verified cache fixture (0.4427ms) # SKIP
+∩╣ú build stages mesh dependencies and Phase 3 ignores the carrier for terrain (0.0762ms) # SKIP
+Γ£ö terrain, camera and subject revisions require a nonempty preflight before writing (563.8369ms)
+Γ£ö legacy spatial patch and camera placement alias enforce the same gate (230.4887ms)
+Γ£ö render requires checks and rejects a nonzero frame before contacting the bridge (334.1917ms)
+Γ£ö frame-zero render reruns a matching receipt and rejects an edited project with a stale receipt (309.73ms)
+Γ£ö imported cache tracks region bytes and a legacy or changed project opens with a fresh cache key (499.2749ms)
+Γ£ö camera depth reconstructs a cropped screen anchor and yields the builder camera-space coordinates (107.6367ms)
+Γ£ö plane intersection honors camera yaw, and camera-parallel span matching honors the vertical FOV and aspect (85.5098ms)
+Γ£ö single-image inversion requires exactly one constraint (98.1945ms)
+Γ£ö parallel and backwards plane rays yield no scene placement (89.6114ms)
+Γ£ö asymmetric world selection uses the X extent and the inverse preserves negative cells (95.5804ms)
+∩╣ú historical Anvil targets, support and finite visibility segments (0.0933ms) # SKIP
+∩╣ú edited procedural repeat intersects the earlier hero position (0.0706ms) # SKIP
+Γ£ö generated terrain shares occupancy, contact elevation and clearance queries (94.8559ms)
+∩╣ú preflight detects terrain distortion and matches historical camera projections (0.1512ms) # SKIP
+Γ£ö preflight differentiates an empty subject behind a wall and a partial-block unknown (167.3128ms)
+Γ£ö preflight separates near/far clipping, edge clipping and allowed crop (81.3436ms)
+∩╣ú revision checks proposed placement before saving or rendering (0.1063ms) # SKIP
+∩╣ú project-only receipts preserve intended 2x sampling and all changed IDs (0.1081ms) # SKIP
+Γ£ö layers a flat field in two cuboids and queries arbitrary coordinates at a shifted origin (4.5253ms)
+Γ£ö rasterizes concave polygon and holes using cell centers and preserves gaps (1.9836ms)
+Γ£ö subtraction exposes cave floors, keeps the roof and supports ceilings and fluid cells (1.9625ms)
+Γ£ö matches an independent voxel oracle after many overlapping fills, layered overwrites and cuts (40.4418ms)
+Γ£ö ramps, jitter, weighted layers and spaced vegetation are deterministic (7.3992ms)
+Γ£ö guards empty/outside placement, malformed geometry, impossible scatter and explicit placement conflicts (1.3727ms)
+Γ£ö OP builder resolves a transformed custom-model ground anchor and reuses its build receipt (59.4894ms)
+Γ£ö generated terrain coexists with staged scenery and validates every palette entry (42.2142ms)
+Γä╣ tests 61
+Γä╣ suites 0
+Γä╣ pass 54
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 7
+Γä╣ todo 0
+Γä╣ duration_ms 87883.4529

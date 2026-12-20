@@ -1,4 +1,6 @@
-# Method C skill acceptance — 2026-12-10
+# Historical Method C acceptance — 2026-12-10
+
+This page records the original Pig Hearts run. See [production commands](production.md) and the [handoff](../HANDOFF.md) for current operation and verification.
 
 Installed skill: C:/Users/anonc/.agents/skills/mine-imator-thumbnail
 

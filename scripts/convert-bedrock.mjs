@@ -1,12 +1,11 @@
 import fs from "node:fs";
+import {readJson as read,pngDimensions} from "./files.mjs";
+import {add as sum,sub} from "./math.mjs";
 process.on("uncaughtException", error => { console.error(error.message); process.exitCode = 1; });
 const [input, pngPath, output, atlasPath, metadataPath, configPath] = process.argv.slice(2);
 if (!configPath) throw Error("Usage: node convert-bedrock.mjs GEO PNG MODEL ATLAS_SPEC METADATA OPTIONS");
-const options = JSON.parse(fs.readFileSync(configPath, "utf8").replace(/^\uFEFF/, ""));
-const read = p => JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, ""));
+const options = read(configPath);
 const write = (p, value) => fs.writeFileSync(p, JSON.stringify(value));
-const sum = (a,b) => a.map((n,i)=>n+b[i]);
-const sub = (a,b) => a.map((n,i)=>n-b[i]);
 const rotate = ([x,y,z], angles) => {
   const radians = angles.map(v => v * Math.PI/180);
   const [s,t,u] = radians.map(Math.sin), [a,b,c] = radians.map(Math.cos);
@@ -44,9 +43,8 @@ function standardUV([u,v],[x,y,z], mirror) {
     ? geometries?.find(entry => entry.description?.identifier === options.geometryId)
     : geometries?.length === 1 ? geometries[0] : undefined;
   if (!g?.description || !Array.isArray(g.bones)) throw Error(name+": expected a single Bedrock geometry or an explicit geometryId");
-  const png = fs.readFileSync(pngPath);
-  if (png.subarray(0,8).toString("hex") !== "89504e470d0a1a0a") throw Error(name+": source UV texture must be PNG");
-  const factor = [png.readUInt32BE(16)/g.description.texture_width,png.readUInt32BE(20)/g.description.texture_height];
+  const [pngWidth,pngHeight] = pngDimensions(fs.readFileSync(pngPath),name+": source UV texture must be PNG");
+  const factor = [pngWidth/g.description.texture_width,pngHeight/g.description.texture_height];
     if (factor.some(value => !Number.isFinite(value) || value <= 0)) throw Error(name+": invalid geometry texture size");
   const byName = new Map(g.bones.map(b=>[b.name,b]));
   if (byName.size !== g.bones.length || g.bones.some(b=>!b.name || (b.parent && !byName.has(b.parent)))) throw Error(name+": duplicate or missing bone names");

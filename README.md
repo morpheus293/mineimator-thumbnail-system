@@ -7,4 +7,4 @@ MIT edits native Mine-imator project files and exports through a warm Extended b
 - [MIT usage](SKILL.md)
 - [Evidence and fixture notes](fixtures/claymore-audit/README.md)
 
-The `pre-correction` branch preserves the available pre-correction snapshot. The native executable, renderer data, Minecraft asset packs and generated caches are local prerequisites.
+The pre-correction snapshot is commit `d14b622` (`origin/pre-correction`). The native executable, renderer data, Minecraft packs and generated caches are local prerequisites. See the handoff for setup and verification.

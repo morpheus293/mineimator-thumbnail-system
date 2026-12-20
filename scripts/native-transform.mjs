@@ -1,22 +1,15 @@
-import {rotationMatrix, vector} from './scene-rig.mjs';
+import {rotationMatrix} from './scene-rig.mjs';
+import {vector} from './validation.mjs';
+import {add,apply,axes,cross,dot,fileAxes,multiply,product,times,transpose} from './math.mjs';
 
-export const fileAxes = ([x,y,z]) => [x,z,y];
+export {add,apply,cross,dot,fileAxes,multiply,product,sub,times,transpose} from './math.mjs';
 export const zero = [0, 0, 0];
 export const one = [1, 1, 1];
-export const add = (a,b) => a.map((value,i) => value+b[i]);
-export const sub = (a,b) => a.map((value,i) => value-b[i]);
-export const product = (a,b) => a.map((value,i) => value*b[i]);
-export const times = (a,n) => a.map(value => value*n);
-export const dot = (a,b) => a.reduce((sum,value,i) => sum+value*b[i],0);
-export const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
 export function unit(a) {
   const length = Math.hypot(...a);
   if (length < 1e-10) throw Error('Degenerate direction');
   return times(a,1/length);
 }
-export const transpose = m => m[0].map((_,i) => m.map(row => row[i]));
-export const apply = (m,v) => m.map(row => dot(row,v));
-export const multiply = (a,b) => transpose(transpose(b).map(column => apply(a,column)));
 const identity = rotationMatrix(zero);
 const diagonal = (m,s) => m.map(row => product(row,s));
 const at = (matrix,p) => add(apply(matrix.linear,p),matrix.origin);
@@ -38,7 +31,10 @@ export function values(t) {
   const selected = keyframes.filter(([frame]) => frame<=0).at(-1) ?? keyframes.find(([frame]) => frame>0);
   return {...t.default_values,...selected?.[1]};
 }
-export const take = (t,p,d) => ['X','Y','Z'].map(axis => values(t)[p+'_'+axis]??d);
+export function take(t,p,d) {
+  const frame=values(t);
+  return axes.map(axis => frame[p+'_'+axis]??d);
+}
 export const localMatrix = (origin,rotation,scale=one) => ({
   origin, linear:diagonal(rotationMatrix(rotation),scale),
 });

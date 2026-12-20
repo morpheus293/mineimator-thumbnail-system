@@ -1,6 +1,6 @@
-# Rollback
+# Historical Claymore rollback
 
-The release archive contains `before` and `after` trees for the files in this corrective cycle. The full pre-change skill is also saved in the workspace at `work/mit-rollback`.
+These instructions apply to the historical Claymore installation. The pre-change checkout is `d14b622`. Review the consolidation commit's diff separately for current rollback; `tests/phase3-guards.test.mjs` was already present in the pre-Claymore snapshot.
 
 Close any active MIT command. From the extracted archive's root, restore the pre-change files to the installed Mine-imator Thumbnail skill:
 
@@ -20,7 +20,8 @@ $added = @(
  'scripts/model-pose.mjs', 'scripts/replace-model.mjs',
  'references/model-pose.md', 'tests/claymore-regression.test.mjs',
  'tests/claymore-native.test.mjs', 'tests/native-pose.test.mjs',
- 'tests/native-marker-mask.py', 'tests/native-face-mask.py', 'tests/native-silhouette.py'
+  'tests/native-marker-mask.py', 'tests/native-face-mask.py', 'tests/native-silhouette.py',
+  'tests/model-corrective-regressions.test.mjs', 'tests/native-replacement-mask.py'
 )
 $added | ForEach-Object { Remove-Item -LiteralPath (Join-Path $skill $_) -ErrorAction SilentlyContinue }
 node "$skill/scripts/thumbnail.mjs" doctor

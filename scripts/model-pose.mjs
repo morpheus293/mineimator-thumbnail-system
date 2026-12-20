@@ -1,12 +1,12 @@
-import {fields, isRecord, point} from './environment.mjs';
+import {fields, isRecord, point} from './validation.mjs';
 import {nativeRotation, rotationMatrix, vector} from './scene-rig.mjs';
 import {frameProjection} from './preflight.mjs';
 import {modelGeometry, requireSemanticTransform} from './model-geometry.mjs';
 import {add, apply, cross, dot, multiply, sub, take, times, transpose, unit} from './native-transform.mjs';
+import {axes} from './math.mjs';
 
 const rad = Math.PI/180;
 const angleError = (value,target) => (value-target+540)%360-180;
-const axes = ['X','Y','Z'];
 export function setPoseChannels(t,p,v) {
   t.keyframes??={};
   t.keyframes['0']??={};

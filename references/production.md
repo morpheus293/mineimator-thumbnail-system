@@ -1,20 +1,17 @@
 # Production commands (Method C)
 
-Routine jobs use `thumbnail.mjs`, frame zero, cached assets and the existing background render bridge. All commands return one JSON result, fail nonzero, preserve the input project and require a distinct output project. No npm packages. PowerShell 7 is required for the existing inspection/conversion helpers; the new extraction/downsample helpers also work with Windows PowerShell 5.1.
+Routine jobs use `thumbnail.mjs`, cached assets, PowerShell 7 (`pwsh`) and the warm Extended bridge. Commands return one JSON result and failures exit nonzero. Revisions preserve the input and require a distinct output project.
 
 ## One revision, one structured batch
 
 ```powershell
-$skill='C:/Users/anonc/.agents/skills/mine-imator-thumbnail'
 node "$skill/scripts/thumbnail.mjs" doctor
-node "$skill/scripts/thumbnail.mjs" inspect 'outputs/Pig Hearts Rebuild/Pig Hearts Rebuild.miproject'
-node "$skill/scripts/thumbnail.mjs" revise 'outputs/Pig Hearts Rebuild/Pig Hearts Rebuild.miproject' "$skill/assets/pig-hearts-revision.json" 'outputs/Pig Hearts Revised/Scene.miproject' 'outputs/Pig Hearts Revised/thumbnail.png'
-pwsh -NoProfile -File "$skill/scripts/inspect-foreground.ps1" -Render 'outputs/Pig Hearts Revised/thumbnail.png' -Output 'work/foreground.png'
+node "$skill/scripts/thumbnail.mjs" inspect INPUT.miproject
+node "$skill/scripts/thumbnail.mjs" revise INPUT.miproject EDIT.json OUTPUT.miproject thumbnail.png
+pwsh -NoProfile -File "$skill/scripts/inspect-foreground.ps1" -Render thumbnail.png -Output foreground.png
 ```
 
-Run in `C:/Users/anonc/Documents/Codex/2026-12-09/thu` for this installed working example. Use fresh output paths. `assets/pig-hearts-revision.json` contains the exact nine operations validated on this scene. IDs are scene-specific. For other projects, inspect once and replace IDs in a JSON file; do not generate a custom Node script.
-
-General spec:
+Set `$skill` to the skill checkout. Use inspected native timeline IDs in `EDIT.json`:
 
 ```json
 {
@@ -33,7 +30,7 @@ Omitting `PNG` saves the editable project. Spatial edits and renders require pre
 
 ## Operations and anchors
 
-All vectors have three finite numbers. Native Z is up; 16 units = one block. `id` is an inspected native timeline ID. Existing fields and terrain caches are preserved.
+Vectors have three finite numbers. Native Z is up; 16 units = one block. For `poseModel` and `replaceItemModel`, use the [model pose reference](model-pose.md).
 
 | op | Parameters and behavior |
 |---|---|
@@ -57,44 +54,35 @@ node "$skill/scripts/thumbnail.mjs" blob PROJECT.miproject t15 blob-options.json
 node "$skill/scripts/thumbnail.mjs" texture PROJECT.miproject t11 texture-options.json REVISION.miproject
 ```
 
-Examples: `pose.json` = `{"asset":"deserteagle","viewAim":{"side":"left","slopeDegrees":22.5,"depthRatio":1.7}}`; camera position = `{"position":[25,-12,32],"anchor":[0,10,1.5]}`; blob = `{"radius":[8,4],"opacity":0.42,"groundZ":0}`; texture = `{"asset":"minecraft/particle/damage"}`.
-
 ## Asset registry and authentic particle retrieval
 
 ```powershell
 node "$skill/scripts/thumbnail.mjs" assets-search weapon pointblank
-node "$skill/scripts/thumbnail.mjs" assets-search particle damage
 node "$skill/scripts/thumbnail.mjs" assets-get deserteagle
-node "$skill/scripts/thumbnail.mjs" assets-get minecraft/particle/damage
-# Exact source, no recursive search. Also accepts an extracted asset root or Minecraft client .jar.
-node "$skill/scripts/thumbnail.mjs" assets-vanilla 'C:/Users/anonc/Documents/Codex/2026-12-09/thu/Mine-imator-extended/install/Mine-imator/Data/Minecraft/1.20.2.zip' damage
+node "$skill/scripts/thumbnail.mjs" assets-cache
+node "$skill/scripts/thumbnail.mjs" assets-cache 'C:/path/to/authorized/skill/assets/cache'
+node "$skill/scripts/thumbnail.mjs" assets-vanilla 'C:/path/to/installed/1.20.2.zip' damage
 node "$skill/scripts/thumbnail.mjs" assets-import 'work/catalog.json'
 node "$skill/scripts/thumbnail.mjs" assets-add 'work/asset.json'
 ```
 
-Search returns custom registry entries and native selectors from the renderer's vanilla pack. Use a native selector in a new scene or pass an array to `assets-get --native SELECTORS.json` for variant details and exact texture retrieval. See [scene inputs](inputs.md). The existing `assets-get ID` verifies registered cache hashes and returns paths, provenance, metadata and calibration. `assets-import` registers an existing prepared catalog. `assets-add` takes `id`, `texture` path, optional `model`, `tags`, `metadata`, `calibration`, and `provenance`. Paths are relative to the shell working directory. A registered model's texture filename must match the supplied texture basename. Registration validates PNG headers and model parts, caches content by hash, and preserves calibration when the same model bytes are registered again.
+`assets-cache` reports missing and corrupt registry files. With an authorized source cache root, it restores bytes only from matching content directories after verifying every registered hash for that asset. It leaves unresolved files in the report. The registry is tracked; cache bytes and external sources are local. `assets-get ID` verifies cached bytes and returns paths, provenance, metadata and calibration.
 
-For particles, `assets-vanilla ROOT NAME` first checks exact `assets/minecraft/textures/particle/NAME.png`, `minecraft/textures/particle/NAME.png`, or `textures/particle/NAME.png`; archives use the exact first entry path. No installed source? Report the missing source and request its path. **Retrieve `damage.png` before trying to redraw depleted hearts.** Never use the reference-sampled benchmark fixture in production. Installed registry includes authentic Minecraft 1.20.2 heart/damage textures, pig, Steve arm, seven authentic converted gun variants and a calibrated original Desert Eagle. New mod extraction remains `prepare-assets.ps1`, then `assets-import`.
+Search returns custom assets and installed-pack selectors (see [scene inputs](inputs.md)). `assets-import` registers prepared model and sprite entries with catalog-relative directories. `assets-add` takes `id`, `texture`, optional `model`, `type`, `tags`, `metadata`, `calibration`, and `provenance`; paths are shell-relative. The model's diffuse filename must match the supplied texture basename. Registration preserves calibration when the same model bytes are registered again.
+
+`assets-vanilla ROOT NAME` checks exact `assets/minecraft/textures/particle/NAME.png`, `minecraft/textures/particle/NAME.png`, or `textures/particle/NAME.png`. ZIP/JAR sources use the first path. Use the authentic `damage.png` and `heart.png` entries for particle textures. Report unavailable sources by ID.
 
 ## Validated material and rendering behavior
 
-`assets/materials.json` caches the production blob defaults; `material/blob-shadow` is the hash-validated black radial alpha texture. Blob material keeps zero emission, neutral black, normal blend mode and a horizontal non-billboard surface. At Pig Hearts' low camera angle, the native blended transparency pass produced pale fringes despite those settings. Production blobs therefore use native **hashed alpha (alpha_mode=1)** plus a **2× native render followed by antialiased downsampling**. This avoids the pale blended result and reduces alpha stippling. It is coverage transparency rather than the legacy alpha_mode=0 blend. Texture lookup for Minecraft assets remains nearest-neighbor; final antialias downsampling only combines rendered pixels. Some fine stochastic grain remains at close inspection. Legacy build/preset/patch behavior and the earlier steep-camera blended material are retained.
+`assets/materials.json` defines production defaults. `material/blob-shadow` supplies the black radial mask. Production uses a horizontal, non-billboard surface with zero emission, hashed alpha (`alpha_mode=1`) and 2× native rendering with antialiased downsampling. This reduces pale fringes and stippling at grazing angles; some grain can remain. Minecraft texture sampling stays nearest-neighbor.
 
 The editable revision stays at the requested 1920×1080. `thumbnail.mjs render REVISION PNG` reruns the checks and uses the sampling factor from a matching receipt. Keep the receipt with the project for rerenders. The temporary render project is cleaned up and the PNG `.2x.png` is an inspection intermediate. The bridge stays running between exports.
 
 For vanilla-style local contact under dropped objects, use these blobs. For directional silhouettes or elevated/uneven terrain, use native cast shadows. Omit blobs on first-person held items. Ground height must be supplied if it is not zero; the CLI does not raycast terrain.
 
-## Acceptance and timing
+The [historical Pig Hearts acceptance](method-c-acceptance.md) documents the original `assets/pig-hearts-revision.json` workflow and paired no-blob measurement. See [spatial checks](spatial.md) for preflight and receipt details.
 
-The Pig Hearts revision was generated by one `revise` command: authentic damage texture, rear three-quarter held gun at projected 22.5°, zero measured world grip error, seven dark horizontal blobs and dropped-weapon bodypart shadows off. Camera, pig, terrain, arm, particle transforms and native render settings were structurally unchanged. A paired no-blob control measured 33.17% lower mean luminance in the tested contact region: 1,200 darker pixels, zero lighter pixels. The final 1920×1080 output was visually checked with no watermark. Reproduction/validation evidence is in the job folder `work/method-c-development`; source benchmark is `work/edit-method-benchmark/REPORT.md`.
-
-The receipt distinguishes editing, dependency copying, serialization/write, rendering/downsampling and command total. These are software timings. Skill development, troubleshooting, LLM reasoning, tool waits, inspection and reporting belong to total task wall time and must be reported separately. Do not claim token savings without telemetry or that Luna itself was tested unless it was actually invoked. The acceptance smoke test is the documented one-command workflow; no model-specific run was performed in this session.
-## Spatial checks
-
-Use [spatial alignment and preflight](spatial.md) for command syntax, supported geometry, revision checks and receipt fields.
-
-
-### Native block particles
+## Native block particles
 
 Run `particle PROJECT ID OPTIONS.json OUTPUT.miproject` with a unique emitter ID. The same fields work in a `revise` operation with `"op":"particle"` and `"id":"burst"`.
 

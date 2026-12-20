@@ -1,23 +1,12 @@
 import {createHash} from 'node:crypto';
+import {fields,isRecord,point} from './validation.mjs';
+export {fields,isRecord,point} from './validation.mjs';
 
 export const blockSize = 16;
 const coordinateLimit = 1_000_000;
 const columnVisitLimit = 1_048_576;
 const blockLimit = 4_194_304;
 const cuboidLimit = 65_536;
-
-export const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-export function fields(value, keys, label) {
-  if (!isRecord(value)) throw Error(label + ' must be an object');
-  const unknown = Object.keys(value).find(key => !keys.includes(key));
-  if (unknown !== undefined) throw Error(label + ' has unknown field ' + unknown);
-}
-
-export function point(value, dimensions, label, validate = Number.isFinite) {
-  if (!Array.isArray(value) || value.length !== dimensions ||
-      !Array.from(value).every(validate)) throw Error(label + ' requires ' + dimensions + ' valid coordinates');
-  return value;
-}
 
 const gridInteger = value => Number.isSafeInteger(value) && Math.abs(value) <= coordinateLimit;
 const gridNumber = value => Number.isFinite(value) && Math.abs(value) <= coordinateLimit;

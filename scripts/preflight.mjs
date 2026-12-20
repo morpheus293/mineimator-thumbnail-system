@@ -1,14 +1,11 @@
-import { fields, point } from './environment.mjs';
+import { fields, point } from './validation.mjs';
 import { camera, object, transform, values } from './production.mjs';
 import { spatialModel } from './spatial.mjs';
 import { modelGeometry } from './model-geometry.mjs';
 import { measurePose, poseRequirements } from './model-pose.mjs';
+import {add as plus,sub as minus,dot,times as scale} from './math.mjs';
 
-const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
-const plus=(a,b)=>a.map((x,i)=>x+b[i]);
-const minus=(a,b)=>a.map((x,i)=>x-b[i]);
 const xyz=(v,label)=>point(v,3,label);
-const scale=(v,n)=>v.map(x=>x*n);
 
 export function assertPreflightFrame(frame=0){
   if(frame!==0)throw Error('Production preflight supports frame 0 only. Render frame 0.');
