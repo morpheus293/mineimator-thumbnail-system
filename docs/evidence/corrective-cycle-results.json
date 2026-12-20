@@ -1,0 +1,111 @@
+{
+  "renderer": "Mine-imator Extended 2.0.2, project format 34",
+  "node": "26.13.1",
+  "preFixRegression": {
+    "tests": 6,
+    "passed": 0,
+    "failed": 6,
+    "durationMs": 169.3883,
+
+    "note": "tests/model-corrective-regressions.test.mjs before the six production fixes"
+  },
+  "postFixRegression": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "durationMs": 190.3969,
+    "note": "tests/model-corrective-regressions.test.mjs after the six production fixes"
+  },
+  "fullSuite": {
+    "tests": 51,
+    "passed": 44,
+    "failed": 0,
+    "skipped": 7,
+    "durationMs": 76715.6944,
+    "note": "Serial node --test --test-concurrency=1 tests/*.test.mjs with the warm native bridge"
+  },
+  "nativeFutureKeyframe": {
+    "modeFalseMarkerErrorsPx": [0.3944392267070139, 0.07813958886628944, 0.25004700308842387],
+    "futureKeyframeMarkerErrorsPx": [0.3944392267070139, 0.07813958886628944, 0.25004700308842387],
+    "futureRenderByteIdenticalToFrameZeroBaseline": true,
+    "landmarkTolerancePx": 2
+  },
+  "nativeReplacementRaster": {
+    "geometricLandmarkErrorsPx": [0, 0, 0],
+    "landmarkTolerancePx": 2,
+    "textured": {
+      "observedBounds": [1826, 873, 2489, 1997],
+      "projectedBounds": {
+        "min": [1826.684434095935, 872.9309823175907],
+        "max": [2488.435185440099, 1996.9741790085366]
+      },
+      "boundsTolerancePx": 2,
+      "landmarksInsideForeground": {
+        "grip": true,
+        "tip": true,
+        "guard": true
+      },
+      "projectedLandmarks": {
+        "grip": [1880.571603196363, 1954.6683557660515],
+        "tip": [2441.823120103034, 910.2073633222146],
+        "guard": [1993.7798459687442, 1660.0608406960685]
+      }
+    },
+    "colorMarkers": {
+      "tolerancePx": 2,
+      "observedCentroids": {
+        "grip": [1880.4194817214252, 1955.090236001851],
+        "tip": [2442.059206798867, 909.884985835694],
+        "guard": [1993.6004333418302, 1660.4602345144021]
+      },
+      "errorsPx": {
+        "grip": 0.448468367329886,
+        "tip": 0.3995799941997283,
+        "guard": 0.4378405107106223
+      }
+    }
+  },
+  "nativeFaceExposure": [
+    {
+      "yaw": 28,
+      "frontFace": "front",
+      "edgeFace": "edge",
+      "counts": {"front": 126644, "back": 0, "edge": 31711, "opposite": 0},
+      "frontExposureGeometric": 0.876366235393097,
+      "edgeExposureGeometric": 0.4694715627858908,
+      "frontExposureRaster": 0.8694430504676464,
+      "edgeExposureRaster": 0.43434279732277964
+    },
+    {
+      "yaw": -28,
+      "frontFace": "front",
+      "edgeFace": "opposite",
+      "counts": {"front": 126659, "back": 0, "edge": 0, "opposite": 31653},
+      "frontExposureGeometric": 0.876366235393097,
+      "edgeExposureGeometric": 0.4694715627858908,
+      "frontExposureRaster": 0.8695460292566679,
+      "edgeExposureRaster": 0.43354837638857
+    },
+    {
+      "yaw": 152,
+      "frontFace": "back",
+      "edgeFace": "edge",
+      "counts": {"front": 0, "back": 127062, "edge": 31683, "opposite": 0},
+      "frontExposureGeometric": 0.8763662353930968,
+      "edgeExposureGeometric": 0.4694715627858908,
+      "frontExposureRaster": 0.8723127260550843,
+      "edgeExposureRaster": 0.4339592837683336
+    }
+  ],
+  "faceExposureRasterTolerance": 0.05,
+  "claymoreMasks": {
+    "before": {"bounds": [2296, 0, 3684, 1884], "center": [0.7786458333333334, 0.4361111111111111], "height": 0.8722222222222222},
+    "combined": {"bounds": [1844, 281, 2841, 1879], "center": [0.6100260416666666, 0.5], "height": 0.7398148148148148},
+    "twisted": {"bounds": [1845, 280, 2840, 1879], "center": [0.6100260416666666, 0.4997685185185185], "height": 0.7402777777777778},
+    "reversed": {"bounds": [1844, 281, 2841, 1879], "center": [0.6100260416666666, 0.5], "height": 0.7398148148148148}
+  },
+  "reversedTwist": {
+    "combinedAndReversedByteIdentical": true,
+    "sha256": "284b983ebf20a6af5fc6f07cfc9ba7aa018bf967b451bc43799b186ae56145cf"
+  }
+}

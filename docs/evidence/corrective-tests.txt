@@ -1,0 +1,59 @@
+✔ Claymore native position, inclination, twist, reverse and replacement (44061.1322ms)
+✔ Claymore tip clips even with a visible anchor (9.4787ms)
+✔ historical Claymore receipts only sampled one point (2.0345ms)
+✔ serializes native repeat axes and shares a template independently of placement (41.9558ms)
+✔ rejects invalid repeat, ambiguous placement and invalid native state (132.1617ms)
+✔ scenery builds deduplicate staging and preserve resource and cache on relocation (109.6624ms)
+✔ scenery filename includes source and renderer pack content and rejects unsupported files (20.5679ms)
+✔ frame 0 uses the first future keyframe values and checks its channels (14.3883ms)
+✔ replacement rejects part textures and invalid atlas metadata (16.0495ms)
+✔ calibrated orientation rejects child transforms that differ from the root mapping (15.7999ms)
+✔ pose editing rejects animated child bodypart timelines (0.5356ms)
+✔ ordinary cuboid loading rejects bend metadata and camera-facing shapes (4.5177ms)
+✔ pose expectations are validated and cannot disable explicit targets (17.8097ms)
+✔ selects the renderer version with newer archives present (10.1194ms)
+✔ discovers all native kinds and retains registry search (1279.4204ms)
+✔ resolves model variants and nested parts, block defaults, and exact items (543.6344ms)
+✔ rejects misspellings, ambiguous IDs and invalid states (0.774ms)
+✔ retrieves exact texture bytes and reports content-addressed cache provenance (555.674ms)
+✔ builds native scene without a catalog, validates hierarchy and reuses the build cache (1146.0087ms)
+✔ supports mixed catalog and native texture builds and rejects crossed selectors (618.8478ms)
+✔ orientation rejects the right framing with wrong twist, front or edge (1.0314ms)
+✔ independent native 4K markers verify pivots, part offset and scale modes (12346.2638ms)
+✔ native 4K face colors independently identify front, back and both edges (12329.6647ms)
+﹣ registers separate authored variants and reproduces the verified cache fixture (0.5811ms) # SKIP
+﹣ build stages mesh dependencies and Phase 3 ignores the carrier for terrain (0.0902ms) # SKIP
+✔ terrain, camera and subject revisions require a nonempty preflight before writing (487.7073ms)
+✔ legacy spatial patch and camera placement alias enforce the same gate (217.3504ms)
+✔ render requires checks and rejects a nonzero frame before contacting the bridge (256.1852ms)
+✔ frame-zero render reruns a matching receipt and rejects an edited project with a stale receipt (269.4127ms)
+✔ imported cache tracks region bytes and a legacy or changed project opens with a fresh cache key (383.7637ms)
+✔ camera depth reconstructs a cropped screen anchor and yields the builder camera-space coordinates (73.18ms)
+✔ plane intersection honors camera yaw, and camera-parallel span matching honors the vertical FOV and aspect (76.117ms)
+✔ single-image inversion requires exactly one constraint (82.107ms)
+✔ parallel and backwards plane rays yield no scene placement (76.4738ms)
+✔ asymmetric world selection uses the X extent and the inverse preserves negative cells (81.0807ms)
+﹣ historical Anvil targets, support and finite visibility segments (0.0728ms) # SKIP
+﹣ edited procedural repeat intersects the earlier hero position (0.0489ms) # SKIP
+✔ generated terrain shares occupancy, contact elevation and clearance queries (80.793ms)
+﹣ preflight detects terrain distortion and matches historical camera projections (0.1025ms) # SKIP
+✔ preflight differentiates an empty subject behind a wall and a partial-block unknown (160.4809ms)
+✔ preflight separates near/far clipping, edge clipping and allowed crop (73.3533ms)
+﹣ revision checks proposed placement before saving or rendering (0.0433ms) # SKIP
+﹣ project-only receipts preserve intended 2x sampling and all changed IDs (0.0815ms) # SKIP
+✔ layers a flat field in two cuboids and queries arbitrary coordinates at a shifted origin (5.5634ms)
+✔ rasterizes concave polygon and holes using cell centers and preserves gaps (0.709ms)
+✔ subtraction exposes cave floors, keeps the roof and supports ceilings and fluid cells (2.6609ms)
+✔ matches an independent voxel oracle after many overlapping fills, layered overwrites and cuts (37.7936ms)
+✔ ramps, jitter, weighted layers and spaced vegetation are deterministic (6.9832ms)
+✔ guards empty/outside placement, malformed geometry, impossible scatter and explicit placement conflicts (1.3524ms)
+✔ OP builder resolves a transformed custom-model ground anchor and reuses its build receipt (58.057ms)
+✔ generated terrain coexists with staged scenery and validates every palette entry (46.5505ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 7
+ℹ todo 0
+ℹ duration_ms 76715.6944

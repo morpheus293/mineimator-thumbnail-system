@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fields} from './environment.mjs';
-import {loadCuboidModel, modelGeometry} from './model-geometry.mjs';
+import {loadCuboidModel, modelGeometry, requireSemanticTransform} from './model-geometry.mjs';
 import {requireStaticRoot, setPoseChannels} from './model-pose.mjs';
 import {frameProjection} from './preflight.mjs';
 import {nativeRotation, vector} from './scene-rig.mjs';
@@ -21,7 +21,7 @@ function basis([grip,tip,guard]) {
 }
 
 export function replaceItemModel(project,input,t,op,files) {
-  requireStaticRoot(t);
+  requireStaticRoot(t,project);
   const sourceTemplate=project.templates.find(template=>template.id===t.temp);
   const item=sourceTemplate?.item;
   if(t.type!=='item'||!item||item['3d']===false||item.face_camera||item.bounce||item.spin)
@@ -41,11 +41,18 @@ export function replaceItemModel(project,input,t,op,files) {
   const {model,parts}=loadCuboidModel(file);
   if(typeof model.texture!=='string'||path.basename(model.texture)!==model.texture||!model.texture.endsWith('.png'))
     throw Error('Replacement model needs a sibling PNG atlas');
+  if(!Array.isArray(model.texture_size)||model.texture_size.length!==2||
+      model.texture_size.some(size=>!Number.isFinite(size)||size<=0))
+    throw Error('Replacement model needs a valid texture_size');
+  const atlas=path.join(path.dirname(file),model.texture);
+  if(!fs.existsSync(atlas)||!fs.statSync(atlas).isFile())
+    throw Error('Replacement atlas file is missing');
   if(fs.existsSync(path.join(path.dirname(input),model.texture))&&
-      !fs.readFileSync(path.join(path.dirname(input),model.texture)).equals(fs.readFileSync(path.join(path.dirname(file),model.texture))))
+      !fs.readFileSync(path.join(path.dirname(input),model.texture)).equals(fs.readFileSync(atlas)))
     throw Error('Replacement atlas conflicts with a source project dependency');
   if(model.texture_normal||model.texture_material||
-      [...parts.values()].some(p=>p.shapes.some(s=>s.texture||s.texture_normal||s.texture_material)))
+      [...parts.values()].some(p=>p.texture!==undefined||p.texture_material!==undefined||p.texture_normal!==undefined||
+        p.shapes.some(s=>s.texture||s.texture_normal||s.texture_material)))
     throw Error('Replacement supports a single model atlas');
   const suffix=crypto.createHash('sha256').update(t.id).update(fs.readFileSync(file)).digest('hex').slice(0,16);
   const resource='mit_model_'+suffix, template='mit_template_'+suffix;
@@ -75,9 +82,10 @@ export function replaceItemModel(project,input,t,op,files) {
         alpha:true,color:true,texture:true,surface:true,subsurface:true}});
   }
   const result=modelGeometry(project,input,t,files);
+  const transform=requireSemanticTransform(result);
   const {projectPoint}=frameProjection(project);
   const errors=source.map((world,i)=>{
-    const original=projectPoint(world).pixel, replacement=projectPoint(result.transform.point(target[i])).pixel;
+    const original=projectPoint(world).pixel, replacement=projectPoint(transform.point(target[i])).pixel;
     return original&&replacement?Math.hypot(...sub(original,replacement)):Infinity;
   });
   if(errors.some(error=>error>tolerance)) throw Error('Replacement landmark fit exceeds '+tolerance+' pixels');

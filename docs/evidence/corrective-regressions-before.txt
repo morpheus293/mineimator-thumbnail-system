@@ -1,0 +1,150 @@
+✖ frame 0 uses the first future keyframe values and checks its channels (14.9682ms)
+✖ replacement rejects part textures and invalid atlas metadata (17.5512ms)
+✖ calibrated orientation rejects child transforms that differ from the root mapping (2.8484ms)
+✖ pose editing rejects animated child bodypart timelines (20.8814ms)
+✖ ordinary cuboid loading rejects bend metadata and camera-facing shapes (3.0413ms)
+✖ pose expectations are validated and cannot disable explicit targets (0.2278ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.3883
+
+✖ failing tests:
+
+test at tests\model-corrective-regressions.test.mjs:22:1
+✖ frame 0 uses the first future keyframe values and checks its channels (14.9682ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   POS_X: 1.809360775848809,
+  -   POS_Y: -33.87293636866112,
+  -   POS_Z: 193.9835777040649,
+  -   ROT_X: 0,
+  -   ROT_Y: -11,
+  -   ROT_Z: 210,
+  -   SCA_X: 0.62,
+  -   SCA_Y: 0.62,
+  -   SCA_Z: 0.62
+  - }
+  
+      at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:33:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { POS_X: 1.809360775848809, POS_Y: -33.87293636866112, POS_Z: 193.9835777040649, ROT_X: 0, ROT_Y: -11, ROT_Z: 210, SCA_X: 0.62, SCA_Y: 0.62, SCA_Z: 0.62 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\model-corrective-regressions.test.mjs:44:1
+✖ replacement rejects part textures and invalid atlas metadata (17.5512ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /texture|atlas/i. Input:
+  
+  'Error: Replacement landmark fit exceeds 2 pixels'
+  
+      at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:69:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Replacement landmark fit exceeds 2 pixels
+        at replaceItemModel (file:///C:/Users/anonc/mineimator-thumbnail-system/scripts/replace-model.mjs:83:49)
+        at file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:69:27
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:69:14)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+        at Test.postRun (node:internal/test_runner/test:1542:19)
+        at Test.run (node:internal/test_runner/test:1467:12),
+    expected: /texture|atlas/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\model-corrective-regressions.test.mjs:77:1
+✖ calibrated orientation rejects child transforms that differ from the root mapping (2.8484ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:98:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /root transform|semantic/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\model-corrective-regressions.test.mjs:102:1
+✖ pose editing rejects animated child bodypart timelines (20.8814ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:107:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /static/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\model-corrective-regressions.test.mjs:111:1
+✖ ordinary cuboid loading rejects bend metadata and camera-facing shapes (3.0413ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:124:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /bend|face.camera|Unsupported/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\model-corrective-regressions.test.mjs:131:1
+✖ pose expectations are validated and cannot disable explicit targets (0.2278ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/anonc/mineimator-thumbnail-system/tests/model-corrective-regressions.test.mjs:141:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

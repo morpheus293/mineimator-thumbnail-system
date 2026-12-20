@@ -30,7 +30,14 @@ export function inverseLinear(m,v) {
   if (Math.abs(determinant) < 1e-10) throw Error('Singular transform');
   return [dot(v,cross(b,c)),dot(v,cross(c,a)),dot(v,cross(a,b))].map(n => n/determinant);
 }
-export const values = t => ({...t.default_values,...t.keyframes?.['0']});
+export function values(t) {
+  const keyframes = Object.entries(t.keyframes??{})
+    .map(([frame,value]) => [Number(frame),value])
+    .filter(([frame]) => Number.isFinite(frame))
+    .sort((a,b) => a[0]-b[0]);
+  const selected = keyframes.filter(([frame]) => frame<=0).at(-1) ?? keyframes.find(([frame]) => frame>0);
+  return {...t.default_values,...selected?.[1]};
+}
 export const take = (t,p,d) => ['X','Y','Z'].map(axis => values(t)[p+'_'+axis]??d);
 export const localMatrix = (origin,rotation,scale=one) => ({
   origin, linear:diagonal(rotationMatrix(rotation),scale),

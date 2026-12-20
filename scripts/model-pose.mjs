@@ -1,7 +1,7 @@
-import {fields, point} from './environment.mjs';
+import {fields, isRecord, point} from './environment.mjs';
 import {nativeRotation, rotationMatrix, vector} from './scene-rig.mjs';
 import {frameProjection} from './preflight.mjs';
-import {modelGeometry} from './model-geometry.mjs';
+import {modelGeometry, requireSemanticTransform} from './model-geometry.mjs';
 import {add, apply, cross, dot, multiply, sub, take, times, transpose, unit} from './native-transform.mjs';
 
 const rad = Math.PI/180;
@@ -34,7 +34,7 @@ export function semanticBasis(calibration) {
 }
 
 export function measurePose(geometry,projection,calibration) {
-  const {transform,points}=geometry;
+  const {points}=geometry;
   const projected=points.map(p=>projection.projectPoint(p));
   if (projected.some(p=>!p.pixel||p.depth<=0)) throw Error('Model crosses the camera plane');
   const bounds=projected.reduce((box,{pixel})=>[
@@ -46,6 +46,7 @@ export function measurePose(geometry,projection,calibration) {
   const result={center,height:(bounds[3]-bounds[1])/height,bounds,
     wholeObjectInFrame:projected.every(p=>p.clip==='inside')};
   if (!calibration) return result;
+  const transform=requireSemanticTransform(geometry);
   const {grip,tip,guard,front,edge,axis}=semanticBasis(calibration);
   const worldGrip=transform.point(grip), worldTip=transform.point(tip);
   const view=unit(sub(cam.origin,times(add(worldGrip,worldTip),.5)));
@@ -73,10 +74,27 @@ export function measurePose(geometry,projection,calibration) {
     landmarks:{grip:projectedGrip,tip:projectedTip,...(guard&&{guard:projection.projectPoint(transform.point(guard)).pixel})}};
 }
 
-export function poseRequirements(measured,expected) {
+export function validatePoseRequirements(expected) {
   fields(expected,['center','height','inclination','twist','frontFace','edgeFace','edgeExposure','landmarks'],'pose requirements');
+  if(expected.center!==undefined) point(expected.center,2,'center');
+  for(const key of ['height','inclination','twist'])
+    if(expected[key]!==undefined&&!Number.isFinite(expected[key])) throw Error(key+' must be finite');
+  for(const [key,choices] of [['frontFace',['front','back']],['edgeFace',['edge','opposite']]])
+    if(expected[key]!==undefined&&!choices.includes(expected[key]))
+      throw Error(key+' must be '+choices.join(' or '));
+  if(expected.edgeExposure!==undefined){
+    const [low,high]=point(expected.edgeExposure,2,'edge exposure range');
+    if(low<0||high>1||low>high) throw Error('edge exposure range must be ordered within 0 to 1');
+  }
+  if(expected.landmarks!==undefined){
+    if(!isRecord(expected.landmarks)) throw Error('landmarks must be an object');
+    for(const [name,target] of Object.entries(expected.landmarks)) point(target,2,name);
+  }
+}
+export function poseRequirements(measured,expected) {
+  validatePoseRequirements(expected);
   const errors=[];
-  if(expected.center&&Math.max(...sub(measured.center,point(expected.center,2,'center')).map(Math.abs))>.005) errors.push('center');
+  if(expected.center!==undefined&&Math.max(...sub(measured.center,expected.center).map(Math.abs))>.005) errors.push('center');
   for(const [key,tolerance] of [['height',.01],['inclination',2],['twist',2]]){
     if(expected[key]===undefined) continue;
     const difference=key==='height'?measured[key]-expected[key]:angleError(measured[key],expected[key]);
@@ -84,20 +102,23 @@ export function poseRequirements(measured,expected) {
   }
   for(const key of ['frontFace','edgeFace'])
     if(expected[key]!==undefined&&expected[key]!==measured[key]) errors.push(key);
-  if(expected.edgeExposure){
-    const [low,high]=point(expected.edgeExposure,2,'edge exposure range');
+  if(expected.edgeExposure!==undefined){
+    const [low,high]=expected.edgeExposure;
     if(!(measured.edgeExposure>=low&&measured.edgeExposure<=high)) errors.push('edgeExposure');
   }
   for(const [name,target] of Object.entries(expected.landmarks??{})){
     const pixel=measured.landmarks?.[name];
-    if(!pixel||Math.hypot(...sub(pixel,point(target,2,name)))>2) errors.push('landmark '+name);
+    if(!pixel||Math.hypot(...sub(pixel,target))>2) errors.push('landmark '+name);
   }
   if(!measured.wholeObjectInFrame) errors.push('clipping');
   return {ok:errors.length===0,errors};
 }
 
-export function requireStaticRoot(t) {
-  if(!['root','',undefined].includes(t.parent)||Object.keys(t.keyframes??{}).some(frame=>frame!=='0'))
+export function requireStaticRoot(t,project) {
+  if(!['root','',undefined].includes(t.parent))
+    throw Error('Pose editing requires a static root timeline');
+  const timelines=[t,...(project?.timelines??[]).filter(other=>other.part_of===t.id)];
+  if(timelines.some(timeline=>Object.keys(timeline.keyframes??{}).some(frame=>frame!=='0')))
     throw Error('Pose editing requires a static root timeline');
   const scale=take(t,'SCA',1);
   if(scale[0]<=0||Math.max(...scale)-Math.min(...scale)>1e-8)
@@ -119,7 +140,8 @@ function solve(matrix,residual) {
 }
 
 export function editModelPose(project,filename,t,op,files) {
-  const initialScale=requireStaticRoot(t);
+  if(op.expect!==undefined) validatePoseRequirements(op.expect);
+  const initialScale=requireStaticRoot(t,project);
   const projection=frameProjection(project);
   const {cam}=projection;
   const initialPosition=take(t,'POS',0);
@@ -187,7 +209,7 @@ export function editModelPose(project,filename,t,op,files) {
     if(!improved) break;
   }
   const measured=evaluate(x).measured;
-  const acceptance=poseRequirements(measured,{center:targetCenter,height:targetHeight,...(inclination!==undefined&&{inclination}),...op.expect});
+  const acceptance=poseRequirements(measured,{...op.expect,center:targetCenter,height:targetHeight,...(inclination!==undefined&&{inclination})});
   if(!acceptance.ok) throw Error('Pose requirements failed: '+acceptance.errors.join(', '));
   return {before,measured,acceptance};
 }

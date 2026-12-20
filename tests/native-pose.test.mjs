@@ -89,6 +89,23 @@ test('independent native 4K markers verify pivots, part offset and scale modes',
     }
     assert.ok(samples[0].projected.some((pixel,i)=>distance(pixel,samples[1].observed[i])>2),
       'The wrong scale mode must fail the independent landmark tolerance');
+    const futureData=structuredClone(original);
+    const futureRoot=futureData.timelines.find(t=>t.id===root.id);
+    const futurePart=futureData.timelines.find(t=>t.id===part.id);
+    futurePart.scale_resize=false;
+    futureRoot.keyframes={'10':structuredClone(futureRoot.keyframes['0'])};
+    futurePart.keyframes={'10':structuredClone(futurePart.keyframes['0'])};
+    const futureProject=path.join(dir,'future.miproject'), futurePng=path.join(dir,'future.png');
+    save(futureProject,futureData);
+    const futureReceipt=JSON.parse(execFileSync(process.execPath,[cli,'render',futureProject,futurePng,options],{encoding:'utf8'}));
+    const futureObserved=JSON.parse(execFileSync('python',[mask,futurePng],{encoding:'utf8'}));
+    const futureProjected=predicted(futureData,futureProject);
+    const futureErrors=futureObserved.map((pixel,i)=>distance(pixel,futureProjected[i]));
+    assert.ok(Math.max(...futureErrors)<=2,JSON.stringify({futureObserved,futureProjected,futureErrors}));
+    assert.ok(fs.readFileSync(futurePng).equals(fs.readFileSync(path.join(dir,'mode-false.png'))),
+      'A future first keyframe must be identical to the same values keyed at frame 0');
+    samples.push({mode:'future-keyframe',errors:futureErrors,observed:futureObserved,projected:futureProjected,
+      nativeRenderMs:futureReceipt.nativeRenderMs,bridgeCalls:futureReceipt.bridgeCalls});
     save(path.join(dir,'results.json'),{samples,elapsedMs:performance.now()-start});
   });
 
@@ -133,21 +150,39 @@ test('native 4K face colors independently identify front, back and both edges',
       const result=JSON.parse(execFileSync(process.execPath,[cli,'render',project,png,options],{encoding:'utf8'}));
       const counts=JSON.parse(execFileSync('python',[mask,png],{encoding:'utf8'}));
       const {transform}=modelGeometry(original,project,root);
-      const {projectPoint}=frameProjection(original);
+      const {projectPoint,cam}=frameProjection(original);
       const quad=([axis,fixed,span])=>quadArea([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,z])=>{
         const model=[a*span,a*span,z*7];
         model[axis]=fixed;
         return projectPoint(transform.point(model)).pixel;
       }));
+      const measured=result.preflight.subjects[0].orientation.measured;
+      const lengths=[0,1,2].map(axis=>Math.hypot(...transform.world.linear.map(row=>row[axis])));
+      const faceOnArea=([axis,fixed])=>{
+        const center=transform.point([0,0,0].map((value,i)=>i===axis?fixed:value));
+        const halfWidth=axis===1?2*lengths[0]:lengths[1];
+        const halfHeight=7*lengths[2];
+        return quadArea([[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>{
+          const at=center.map((value,i)=>value+cam.right[i]*a*halfWidth+cam.up[i]*b*halfHeight);
+          return projectPoint(at).pixel;
+        }));
+      };
       const expected={front:[1,-1,2],back:[1,1,2],edge:[0,2,1],opposite:[0,-2,1]};
       for(const name of [front,edge]){
         const area=quad(expected[name]);
         assert.ok(Math.abs(counts[name]/area-1)<.05,JSON.stringify({yaw,name,counts,area}));
+        const exposure=name==='front'||name==='back'?measured.frontExposure:measured.edgeExposure;
+        const fullArea=faceOnArea(expected[name]);
+        assert.ok(Math.abs(counts[name]/fullArea-exposure)<.05,
+          JSON.stringify({yaw,name,counts,fullArea,exposure,rasterExposure:counts[name]/fullArea}));
       }
       for(const name of Object.keys(counts).filter(name=>name!==front&&name!==edge))
         assert.equal(counts[name],0);
       observed.push({yaw,front,edge,counts,frontProjectedArea:quad(expected[front]),
-        edgeProjectedArea:quad(expected[edge]),nativeRenderMs:result.nativeRenderMs});
+        edgeProjectedArea:quad(expected[edge]),frontExposure:measured.frontExposure,
+        edgeExposure:measured.edgeExposure,
+        rasterFrontExposure:counts[front]/faceOnArea(expected[front]),
+        rasterEdgeExposure:counts[edge]/faceOnArea(expected[edge]),nativeRenderMs:result.nativeRenderMs});
     }
     save(path.join(dir,'results.json'),observed);
   });

@@ -161,8 +161,12 @@ export function preflight(project,filename,request,files) {
       fields(orientation,['calibration','expect'],'orientation');
       if(!cuboids) pose={ok:false,errors:['Orientation requires supported cuboid geometry']};
       else {
-        const measured=measurePose(cuboids,projection,orientation.calibration);
-        pose={measured,...poseRequirements(measured,orientation.expect)};
+        try {
+          const measured=measurePose(cuboids,projection,orientation.calibration);
+          pose={measured,...poseRequirements(measured,orientation.expect===undefined?{}:orientation.expect)};
+        } catch(error) {
+          pose={ok:false,errors:[error.message]};
+        }
       }
     }
     return {id,anchor,occupancy,samples,pixelBounds,...(pose&&{orientation:pose}),...(mesh&&{mesh:{vertexCount:mesh.points.length,localBounds:mesh.local,worldBounds:mesh.world}}),

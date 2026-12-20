@@ -12,7 +12,7 @@ import {assertPreflightFrame,requirePreflight} from './preflight.mjs';
 import {refreshImportedWorlds,importedWorldKeys} from './imported-world.mjs';
 import {editModelPose} from './model-pose.mjs';
 import {replaceItemModel} from './replace-model.mjs';
-import {apply,sceneTransforms} from './native-transform.mjs';
+import {apply,sceneTransforms,values} from './native-transform.mjs';
 const home=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'), axes=['X','Y','Z'];
 const plus=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=a=>{let n=Math.hypot(...a);if(n<1e-9)throw Error('Zero direction');return a.map(x=>x/n);};
 const save=(f,v)=>{fs.mkdirSync(path.dirname(path.resolve(f)),{recursive:true});const tmp=f+'.tmp';fs.writeFileSync(tmp,JSON.stringify(v,null,2));fs.renameSync(tmp,f);};
@@ -26,7 +26,6 @@ function validateSpec(spec){
  }
 }
 function finite(n,label){if(!Number.isFinite(n))throw Error(label+' must be finite');return n;}
-function values(t){return {...t.default_values,...t.keyframes?.['0']};}
 const take=(t,p,d)=>axes.map(a=>values(t)[p+'_'+a]??d);
 function set(t,p,v){vector(v,p);t.keyframes??={};t.keyframes['0']??={};axes.forEach((a,i)=>t.keyframes['0'][p+'_'+a]=v[i]);}
 function object(p,id){const t=p.timelines.find(t=>t.id===id);if(!t)throw Error('Unknown object '+id+'; run inspect once');return t;}

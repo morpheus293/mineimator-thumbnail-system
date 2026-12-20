@@ -34,3 +34,16 @@ The corrected path covers static frame-0 format-34 projects, ordinary cuboid mod
 
 To reproduce, set `MIT_CLAYMORE_AUDIT` to the historical Claymore audit folder, set `MIT_NATIVE_WORK` to an existing writable scratch directory, set `MIT_NATIVE_CLAYMORE=1`, and run `node --test --test-concurrency=1 tests/*.test.mjs` from the skill directory. The native tests use the warm bridge and Python with Pillow. See `references/model-pose.md` in the release archive for examples and calibration conventions.
 
+## Follow-up corrective cycle
+
+A bounded follow-up cycle addressed six confirmed model-evaluation defects: native frame-0 keyframe selection, part-level replacement texture acceptance, calibrated semantic transforms on non-root-equivalent model hierarchies, bend/camera-facing shape rejection, and strict pose `expect` validation and merge precedence. `tests/model-corrective-regressions.test.mjs` fails 0/6 before the fixes (retained in [corrective-regressions-before.txt](corrective-regressions-before.txt)) and passes 6/6 afterward. The final serial full suite recorded **51 tests, 44 passed, 7 skipped, 0 failed** in 76.72 s; its log is [corrective-tests.txt](corrective-tests.txt).
+
+Native 4K follow-up measurements retained in [corrective-cycle-results.json](corrective-cycle-results.json):
+
+- Future-first-keyframe transforms rendered byte-identically to the same values keyed at frame 0; independent marker errors remained within 0.394 px (2 px gate).
+- Reversing the 20-degree twist was byte-identical to the pre-twist PNG, SHA-256 `284b983ebf20a6af5fc6f07cfc9ba7aa018bf967b451bc43799b186ae56145cf`.
+- Controlled face-color renders matched the neutral geometry raster projection within 1.33% of projected area, measured zero pixels for both hidden colors, and matched geometric angular exposure within 5 percentage points using raster area divided by face-on area (front 0.869-0.872 vs 0.876; edge 0.434 vs 0.469). Perspective and raster edge effects account for the residual; the 5-point band is the acceptance tolerance.
+- The textured replacement render's foreground bounds `[1826,873,2489,1997]` were within 2 px of projected cuboid bounds, and its projected grip, tip and guard landmarks all fell on rendered foreground pixels. A separate controlled three-color marker replacement placed observed centroids within 0.45 px of projected targets (2 px gate), independently verifying replacement landmark raster placement. Geometric landmark errors were also 0 px in that run.
+
+Remaining limits: per-face area and side exposure on the authored textured replacement are not independently measured, and the textured swap was verified in the isolated item composition rather than under full-scene occlusion. Calibrated pose and replacement intentionally reject models whose part render transforms differ from the root render transform; support for authored multi-part transforms, parented editable roots and nonuniform solver roots remains future work.
+
